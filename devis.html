@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Réparatek — Demander un devis de réparation</title>
+  <meta
+    name="description"
+    content="Choisissez votre téléphone ou tablette, sélectionnez une intervention et recevez votre devis Réparatek."
+  />
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b5fff'/%3E%3Crect x='10' y='5' width='12' height='22' rx='2.5' fill='none' stroke='white' stroke-width='2.2'/%3E%3Cpath d='M13.5 15.5l2 2 3.8-4' fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap"
+    rel="stylesheet"
+    media="print"
+    onload="this.media='all'"
+  />
+  <noscript>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+  </noscript>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html#top" class="brand" aria-label="Réparatek - Accueil">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="6" y="2.5" width="12" height="19" rx="2.5"></rect>
+            <path d="M10.5 18h3"></path>
+            <path d="M9.5 10.5l1.8 1.8 3.7-3.8"></path>
+          </svg>
+        </span>
+        <span>Réparatek<span class="brand-dot">.</span></span>
+      </a>
+
+      <nav class="nav-links" aria-label="Navigation principale">
+        <a href="index.html#services">Services</a>
+        <a href="tarifs.html">Tarifs</a>
+        <a href="#devis">Devis en ligne</a>
+        <a href="index.html#methode">Notre méthode</a>
+        <a href="index.html#faq">FAQ</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="btn btn-ghost btn-sm" id="openSavedQuotesBtn" aria-haspopup="dialog">
+          Mes devis
+          <span class="saved-badge" id="savedQuotesBadge" hidden>0</span>
+        </button>
+        <a href="#devis" class="btn btn-primary btn-sm">
+          Estimer mon prix
+          <span class="quote-pill-count" id="headerQuoteCount" hidden>0</span>
+        </a>
+        <button type="button" class="mobile-toggle" id="mobileMenuBtn" aria-label="Ouvrir le menu" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M4 7h16M4 12h16M4 17h16"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+
+  <nav class="mobile-nav" id="mobileNav" aria-label="Menu mobile">
+    <a href="index.html#services">Services</a>
+    <a href="tarifs.html">Tarifs</a>
+    <a href="#devis">Demande de devis gratuit</a>
+    <a href="index.html#methode">Notre méthode</a>
+    <a href="index.html#faq">FAQ</a>
+    <button type="button" class="btn btn-soft btn-block" id="mobileSavedQuotesBtn">Mes devis enregistrés</button>
+  </nav>
+  <main id="top">
+    <!-- ===================================================================
+         Demande de devis interactif avec prix en temps réel
+         =================================================================== -->
+    <section class="section quote-section" id="devis">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="kicker">Devis gratuit immédiat</span>
+            <h2 class="section-title">Estimez votre réparation et demandez votre devis</h2>
+            <p class="section-subtitle">
+              Sélectionnez votre appareil et vos interventions : le tarif TTC, la durée estimée et la remise multi-réparations s’actualisent instantanément.
+            </p>
+          </div>
+        </div>
+
+        <form id="quoteForm" class="quote-layout" novalidate>
+          <!-- Colonne gauche : Configurateur -->
+          <div class="builder-card">
+            <!-- Étape 1 -->
+            <div class="step-block wizard-step" data-wizard-step="1">
+              <div class="step-header">
+                <span class="step-num">1</span>
+                <div>
+                  <h3>Choisissez la marque</h3>
+                  <p>Sélectionnez le type d’appareil, puis la marque à réparer.</p>
+                </div>
+              </div>
+
+              <div class="segmented" role="radiogroup" aria-label="Type d'appareil">
+                <button type="button" class="seg-btn is-active" data-device-category="phone">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="7" y="2" width="10" height="20" rx="2"></rect>
+                    <path d="M12 18h.01"></path>
+                  </svg>
+                  Téléphone
+                </button>
+                <button type="button" class="seg-btn" data-device-category="tablet">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="4" y="2" width="16" height="20" rx="2"></rect>
+                    <path d="M12 18h.01"></path>
+                  </svg>
+                  Tablette
+                </button>
+                <button type="button" class="seg-btn" data-device-category="software">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M3 12a9 9 0 0 1 15-6.7L21 8"></path>
+                    <path d="M21 3v5h-5"></path>
+                    <path d="M21 12a9 9 0 0 1-15 6.7L3 16"></path>
+                    <path d="M8 16H3v5"></path>
+                  </svg>
+                  Logiciel seul
+                </button>
+              </div>
+
+              <div class="device-choice-grid" id="brandChoices" aria-label="Choisir une marque"></div>
+            </div>
+
+            <!-- Étape 2 -->
+            <div class="step-block wizard-step" data-wizard-step="2" hidden>
+              <div class="step-header">
+                <span class="step-num">2</span>
+                <div>
+                  <h3>Choisissez le modèle</h3>
+                  <p>Sélectionnez votre appareil dans la liste ou recherchez-le par nom.</p>
+                </div>
+              </div>
+
+              <div class="field model-search-field">
+                <label for="modelSearch">Rechercher un modèle</label>
+                <input type="search" id="modelSearch" placeholder="Ex. iPhone 14 Pro, Galaxy S24…" autocomplete="off" />
+              </div>
+              <div class="device-choice-grid model-choice-grid" id="modelChoices" aria-label="Choisir un modèle"></div>
+              <div class="field full" id="customModelField" hidden>
+                <label for="customModelInput">Précisez la marque et le modèle</label>
+                <input
+                  type="text"
+                  id="customModelInput"
+                  name="customModel"
+                  placeholder="Ex. iPhone SE 2022, Galaxy A52s, iPad Mini 5…"
+                  aria-describedby="customModelError"
+                />
+                <span class="field-error" id="customModelError"></span>
+              </div>
+            </div>
+
+            <!-- Étape 3 -->
+            <div class="step-block wizard-step" data-wizard-step="3" hidden>
+              <div class="step-header">
+                <span class="step-num">3</span>
+                <div>
+                  <h3>Choisissez l’intervention</h3>
+                  <p>Les prix sont ajustés selon le modèle sélectionné.</p>
+                </div>
+              </div>
+
+              <div class="repairs-picker" id="repairsPicker"></div>
+            </div>
+
+            <div class="step-block wizard-step" data-wizard-step="4" hidden>
+              <div class="step-header">
+                <span class="step-num">4</span>
+                <div>
+                  <h3>Options de confort &amp; protection</h3>
+                  <p>Facultatif — ajoutez une prise en charge express ou une protection durable.</p>
+                </div>
+              </div>
+
+              <div class="options-list" id="optionsList"></div>
+
+              <label class="bonus-row" id="bonusRow">
+                <input type="checkbox" id="bonusToggle" />
+                <span class="bonus-row-info">
+                  <strong>Appliquer le Bonus Réparation (si éligible)</strong>
+                  <small id="bonusRowNote">Réparation matérielle hors garantie constructeur — déduction immédiate en atelier.</small>
+                </span>
+                <span class="bonus-row-price tabular" id="bonusRowAmount">-25 €</span>
+              </label>
+            </div>
+
+            <div class="step-block wizard-step" data-wizard-step="5" hidden>
+              <div class="step-header">
+                <span class="step-num">5</span>
+                <div>
+                  <h3>Vos coordonnées pour recevoir le devis</h3>
+                  <p>Aucun paiement en ligne requis. Réponse et confirmation sous 30 min ouvrées.</p>
+                </div>
+              </div>
+
+              <div class="field-grid">
+                <div class="field">
+                  <label for="clientName">Nom complet *</label>
+                  <input type="text" id="clientName" name="clientName" placeholder="Camille Laurent" required />
+                  <span class="field-error" id="errName"></span>
+                </div>
+                <div class="field">
+                  <label for="clientPhone">Téléphone *</label>
+                  <input type="tel" id="clientPhone" name="clientPhone" placeholder="06 12 34 56 78" required />
+                  <span class="field-error" id="errPhone"></span>
+                </div>
+                <div class="field">
+                  <label for="clientEmail">Email *</label>
+                  <input type="email" id="clientEmail" name="clientEmail" placeholder="camille@exemple.fr" required />
+                  <span class="field-error" id="errEmail"></span>
+                </div>
+                <div class="field">
+                  <label for="dropoffMode">Mode de prise en charge</label>
+                  <select id="dropoffMode" name="dropoffMode">
+                    <option value="atelier">Dépôt à l’atelier (Réparatek)</option>
+                    <option value="rdv">Rendez-vous créneau express</option>
+                    <option value="courrier">Envoi par colis sécurisé</option>
+                  </select>
+                </div>
+                <div class="field full">
+                  <label for="clientNotes">Détails complémentaires (facultatif)</label>
+                  <textarea
+                    id="clientNotes"
+                    name="clientNotes"
+                    placeholder="Décrivez brièvement la panne, la couleur souhaitée ou vos disponibilités…"
+                  ></textarea>
+                </div>
+              </div>
+            </div>
+
+            <ol class="wizard-progress" aria-label="Progression du devis">
+              <li class="is-current" data-wizard-indicator="1" aria-current="step"><span>1</span><small>Marque</small></li>
+              <li data-wizard-indicator="2"><span>2</span><small>Modèle</small></li>
+              <li data-wizard-indicator="3"><span>3</span><small>Intervention</small></li>
+              <li data-wizard-indicator="4"><span>4</span><small>Options</small></li>
+              <li data-wizard-indicator="5"><span>5</span><small>Coordonnées</small></li>
+            </ol>
+            <div class="wizard-error" id="wizardError" role="alert" hidden></div>
+            <div class="wizard-controls">
+              <button type="button" class="btn btn-soft" id="wizardPreviousBtn" hidden>← Précédent</button>
+              <span class="wizard-step-label" id="wizardStepLabel" aria-live="polite">Étape 1 sur 5</span>
+              <button type="button" class="btn btn-primary" id="wizardNextBtn">Suivant →</button>
+              <button type="submit" class="btn btn-primary" id="submitQuoteBtn" hidden>Envoyer ma demande de devis</button>
+            </div>
+          </div>
+
+          <!-- Colonne droite : Récapitulatif Sticky -->
+          <aside class="summary-sticky" aria-label="Récapitulatif du devis">
+            <div class="summary-card">
+              <div class="summary-top">
+                <div>
+                  <span class="summary-label">Votre estimation TTC</span>
+                  <h3 class="summary-device" id="summaryDevice">iPhone 13 / 13 Mini / Pro</h3>
+                </div>
+                <button type="button" class="summary-clear-btn" id="clearQuoteBtn">Vider</button>
+              </div>
+
+              <div class="summary-items" id="summaryItems"></div>
+
+              <div class="summary-discount" id="summaryDiscount" hidden>
+                <span>Remise multi-réparations (-10 %)</span>
+                <span class="tabular" id="summaryDiscountAmount">-0 €</span>
+              </div>
+
+              <div class="summary-discount" id="summaryBonus" hidden>
+                <span>Bonus Réparation (éligible*)</span>
+                <span class="tabular" id="summaryBonusAmount">-25 €</span>
+              </div>
+
+              <div class="summary-bundle-hint" id="bundleHint">
+                Ajoutez une 2e réparation pour bénéficier automatiquement de <strong>-10 %</strong> sur l’intervention la moins chère.
+              </div>
+
+              <div class="summary-total-box">
+                <div class="summary-total-row">
+                  <span>Total estimé TTC</span>
+                  <strong class="tabular" id="summaryTotal">0 €</strong>
+                </div>
+                <div class="summary-meta-pills">
+                  <span class="summary-pill">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <circle cx="12" cy="12" r="10"></circle>
+                      <path d="M12 6v6l4 2"></path>
+                    </svg>
+                    <span id="summaryDuration">0 min</span>
+                  </span>
+                  <span class="summary-pill">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                    </svg>
+                    <span id="summaryWarranty">Garantie 12 mois</span>
+                  </span>
+                </div>
+              </div>
+
+              <button type="button" class="btn btn-summary-pdf btn-block" id="downloadDraftPdfBtn">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                  <polyline points="7 10 12 15 17 10"></polyline>
+                  <line x1="12" y1="15" x2="12" y2="3"></line>
+                </svg>
+                Télécharger mon devis (PDF)
+              </button>
+              <div class="summary-error" id="summaryError" hidden></div>
+              <p class="summary-disclaimer">
+                Devis gratuit et sans engagement. Vos données personnelles sont traitées uniquement pour votre suivi d’intervention.
+              </p>
+            </div>
+          </aside>
+        </form>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <a href="index.html#top" class="brand" style="margin-bottom: 14px;">
+            <span class="brand-mark" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="6" y="2.5" width="12" height="19" rx="2.5"></rect>
+                <path d="M10.5 18h3"></path>
+                <path d="M9.5 10.5l1.8 1.8 3.7-3.8"></path>
+              </svg>
+            </span>
+            <span>Réparatek<span class="brand-dot">.</span></span>
+          </a>
+          <p style="max-width: 320px;">
+            Atelier indépendant spécialisé dans la réparation de smartphones, tablettes, réinitialisation et sauvegarde de données.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Services</h4>
+          <ul>
+            <li><a href="devis.html?category=phone">Réparation téléphones</a></li>
+            <li><a href="devis.html?category=tablet">Réparation tablettes</a></li>
+            <li><a href="devis.html?category=software">Réinitialisation usine</a></li>
+            <li><a href="devis.html?category=software">Transfert de données</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Navigation</h4>
+          <ul>
+            <li><a href="tarifs.html">Tarifs</a></li>
+            <li><a href="#devis">Devis en ligne</a></li>
+            <li><a href="index.html#methode">Notre méthode</a></li>
+            <li><a href="index.html#faq">Questions fréquentes</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Atelier &amp; Contact</h4>
+          <ul>
+            <li>12 rue de l’Embellie, 56100 Lorient</li>
+            <li>Lun – Sam : 9 h 30 – 19 h 00</li>
+            <li><a href="tel:+33662509694">06 62 50 96 94</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 Réparatek. Tous droits réservés.</span>
+        <span>Données tarifaires indicatives TTC — Pièces &amp; main-d’œuvre incluses (exemple de site vitrine).</span>
+      </div>
+    </div>
+  </footer>
+  <!-- =====================================================================
+       Modale : Confirmation de devis
+       ===================================================================== -->
+  <div class="modal-backdrop" id="quoteSuccessModal" role="dialog" aria-modal="true" aria-labelledby="successTitle">
+    <div class="modal">
+      <button type="button" class="modal-close" data-close-modal="quoteSuccessModal" aria-label="Fermer">✕</button>
+      <div class="modal-success-icon" aria-hidden="true">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M20 6L9 17l-5-5"></path>
+        </svg>
+      </div>
+      <h3 id="successTitle">Demande de devis enregistrée !</h3>
+      <p style="margin: 0 0 12px; color: var(--ink-secondary); font-size: 14.5px;">
+        Merci <strong id="modalClientName"></strong>. Un technicien Réparatek vous confirme la disponibilité des pièces sous 30 minutes ouvrées.
+      </p>
+      <span class="modal-ref tabular" id="modalQuoteRef">RPT-2026-0001</span>
+
+      <div class="recap-box" id="modalRecapBox"></div>
+
+      <div class="modal-actions">
+        <button type="button" class="btn btn-primary" id="downloadModalPdfBtn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+          Télécharger le PDF
+        </button>
+        <button type="button" class="btn btn-secondary" id="printQuoteBtn">Imprimer</button>
+        <button type="button" class="btn btn-secondary" id="copyQuoteBtn">Copier</button>
+        <button type="button" class="btn btn-ghost" data-close-modal="quoteSuccessModal">Fermer</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       Modale : Mes devis enregistrés (localStorage)
+       ===================================================================== -->
+  <div class="modal-backdrop" id="savedQuotesModal" role="dialog" aria-modal="true" aria-labelledby="savedTitle">
+    <div class="modal">
+      <button type="button" class="modal-close" data-close-modal="savedQuotesModal" aria-label="Fermer">✕</button>
+      <h3 id="savedTitle">Mes demandes de devis</h3>
+      <p style="margin: 0; color: var(--ink-secondary); font-size: 14px;">
+        Historique conservé localement dans votre navigateur.
+      </p>
+      <div class="saved-list" id="savedQuotesList"></div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-secondary" data-close-modal="savedQuotesModal">Fermer</button>
+        <button type="button" class="btn btn-ghost" id="clearSavedQuotesBtn">Effacer l’historique</button>
+      </div>
+    </div>
+  </div>
+  <!-- Toast feedback -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script defer src="data.js"></script>
+  <script defer src="pdf.js"></script>
+  <script defer src="app.js"></script>
+</body>
+</html>
