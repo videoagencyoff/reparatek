@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Réparatek — Réparation téléphones, tablettes, réinitialisation &amp; devis en ligne</title>
+  <meta
+    name="description"
+    content="Découvrez Réparatek, atelier de réparation de téléphones et tablettes à Lorient : réparations soignées, assistance logicielle et devis avant travaux."
+  />
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b5fff'/%3E%3Crect x='10' y='5' width='12' height='22' rx='2.5' fill='none' stroke='white' stroke-width='2.2'/%3E%3Cpath d='M13.5 15.5l2 2 3.8-4' fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap"
+    rel="stylesheet"
+    media="print"
+    onload="this.media='all'"
+  />
+  <noscript>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+  </noscript>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- =====================================================================
+       Header
+       ===================================================================== -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html#top" class="brand" aria-label="Réparatek - Accueil">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="6" y="2.5" width="12" height="19" rx="2.5"></rect>
+            <path d="M10.5 18h3"></path>
+            <path d="M9.5 10.5l1.8 1.8 3.7-3.8"></path>
+          </svg>
+        </span>
+        <span>Réparatek<span class="brand-dot">.</span></span>
+      </a>
+
+      <nav class="nav-links" aria-label="Navigation principale">
+        <a href="#services">Services</a>
+        <a href="tarifs.html">Tarifs</a>
+        <a href="devis.html">Devis en ligne</a>
+        <a href="#methode">Notre méthode</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="devis.html#mes-devis" class="btn btn-ghost btn-sm">Mes devis</a>
+        <a href="devis.html" class="btn btn-primary btn-sm">
+          Estimer mon prix
+        </a>
+        <button type="button" class="mobile-toggle" id="mobileMenuBtn" aria-label="Ouvrir le menu" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M4 7h16M4 12h16M4 17h16"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="mobile-nav" id="mobileNav" aria-label="Menu mobile">
+    <a href="#services">Services</a>
+    <a href="tarifs.html">Tarifs</a>
+    <a href="devis.html">Demande de devis gratuit</a>
+    <a href="#methode">Notre méthode</a>
+    <a href="#faq">FAQ</a>
+    <a href="devis.html#mes-devis" class="btn btn-soft btn-block">Mes devis enregistrés</a>
+  </nav>
+
+  <main id="top">
+    <!-- ===================================================================
+         Hero
+         =================================================================== -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">
+            <span class="status-dot" aria-hidden="true"></span>
+            Atelier ouvert aujourd’hui • Diagnostic offert*
+          </span>
+          <h1>
+            Réparation express de <span class="accent">téléphones</span>, tablettes &amp; réinitialisation.
+          </h1>
+          <p class="hero-lead">
+            Écran fissuré, batterie fatiguée, port de charge HS ou besoin d’une remise à zéro complète ?
+            Découvrez les services de <strong>Réparatek</strong> et choisissez une prise en charge adaptée à votre appareil.
+          </p>
+          <div class="hero-ctas">
+            <a href="devis.html" class="btn btn-primary btn-lg">
+              Calculer mon devis
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 12h14"></path>
+                <path d="M13 6l6 6-6 6"></path>
+              </svg>
+            </a>
+            <a href="#services" class="btn btn-secondary btn-lg">Découvrir nos services</a>
+          </div>
+          <div class="hero-assurance">
+            <span class="hero-assurance-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                <path d="M9 12l2 2 4-4"></path>
+              </svg>
+            </span>
+            <div>
+              <strong>Votre accord avant chaque intervention</strong>
+              <span>Des réparations expliquées en toute transparence</span>
+            </div>
+          </div>
+          <div class="trust-strip">
+            <div class="trust-item">
+              <strong class="tabular">30 – 90 min</strong>
+              <span>Délai moyen en atelier</span>
+            </div>
+            <div class="trust-item">
+              <strong class="tabular">12 mois</strong>
+              <span>Garantie pièces &amp; main-d’œuvre</span>
+            </div>
+            <div class="trust-item">
+              <strong class="tabular">Devis gratuit</strong>
+              <span>Sans engagement</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         3 Piliers de services
+         =================================================================== -->
+    <section class="section" id="services">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="kicker">Nos expertises</span>
+            <h2 class="section-title">Trois pôles spécialisés, un seul atelier</h2>
+            <p class="section-subtitle">
+              Prise en charge des principales marques : Apple, Samsung, Google Pixel, Xiaomi, Redmi, POCO, OPPO, Huawei et Lenovo.
+            </p>
+          </div>
+          <a href="devis.html" class="btn btn-soft">Demander un diagnostic gratuit</a>
+        </div>
+
+        <div class="pillars-grid">
+          <article class="pillar-card">
+            <div class="pillar-media">
+              <picture>
+                <source srcset="assets/phone-repair.webp" type="image/webp" />
+                <img src="assets/phone-repair.jpg" width="760" height="428" loading="lazy" decoding="async" alt="Pièces de smartphone et outils de précision pour réparation" />
+              </picture>
+              <span class="pillar-media-badge">Intervention 30 – 60 min</span>
+            </div>
+            <div class="pillar-body">
+              <h3>Réparation de téléphones</h3>
+              <p>Remplacement rapide des composants clés avec pièces qualité origine et calibration complète.</p>
+              <ul class="pillar-list">
+                <li>Écran OLED / LCD &amp; vitre tactile</li>
+                <li>Batterie, connecteur USB-C / Lightning</li>
+                <li>Vitre arrière, caméra, micro &amp; désoxydation</li>
+              </ul>
+              <div class="pillar-footer">
+                <a href="devis.html?category=phone" class="btn btn-secondary btn-sm">
+                  Faire un devis
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <article class="pillar-card">
+            <div class="pillar-media">
+              <picture>
+                <source srcset="assets/tablet-repair.webp" type="image/webp" />
+                <img src="assets/tablet-repair.jpg" width="760" height="428" loading="lazy" decoding="async" alt="Tablette moderne prête pour réparation en atelier Réparatek" />
+              </picture>
+              <span class="pillar-media-badge">iPad &amp; Galaxy Tab</span>
+            </div>
+            <div class="pillar-body">
+              <h3>Réparation de tablettes</h3>
+              <p>Remise en état soignée sous presse pour prolonger la durée de vie de vos tablettes perso ou pro.</p>
+              <ul class="pillar-list">
+                <li>Vitre tactile &amp; dalle LCD / Retina</li>
+                <li>Batterie haute capacité longue durée</li>
+                <li>Port de charge &amp; micro-soudure</li>
+              </ul>
+              <div class="pillar-footer">
+                <a href="devis.html?category=tablet" class="btn btn-secondary btn-sm">
+                  Faire un devis
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <article class="pillar-card">
+            <div class="pillar-media">
+              <picture>
+                <source srcset="assets/phone-reset.webp" type="image/webp" />
+                <img src="assets/phone-reset.jpg" width="760" height="428" loading="lazy" decoding="async" alt="Smartphone affichant une progression de réinitialisation logicielle" />
+              </picture>
+              <span class="pillar-media-badge">100 % confidentiel</span>
+            </div>
+            <div class="pillar-body">
+              <h3>Réinitialisation &amp; logiciel</h3>
+              <p>Remise à zéro propre avant revente, migration de vos données ou résolution de bugs persistants.</p>
+              <ul class="pillar-list">
+                <li>Réinitialisation usine &amp; mise à jour OS</li>
+                <li>Sauvegarde &amp; transfert iOS ↔ Android</li>
+                <li>Suppression virus, lenteurs &amp; blocages</li>
+              </ul>
+              <div class="pillar-footer">
+                <a href="devis.html?category=software" class="btn btn-secondary btn-sm">
+                  Faire un devis
+                </a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         Comment ça marche & Engagements
+         =================================================================== -->
+    <section class="section section-surface" id="methode">
+      <div class="container">
+        <div class="section-head center">
+          <span class="kicker">Simple &amp; maîtrisé</span>
+          <h2 class="section-title">Comment se passe une intervention Réparatek ?</h2>
+          <p class="section-subtitle">
+            De l’estimation en ligne jusqu’au test final en votre présence, chaque étape est pensée pour éviter les mauvaises surprises.
+          </p>
+        </div>
+
+        <div class="steps-grid">
+          <div class="process-card">
+            <span class="process-index">01</span>
+            <h3>Devis chiffré en 1 min</h3>
+            <p>Sélectionnez votre modèle et le type de réparation pour obtenir un tarif TTC clair et bloqué.</p>
+          </div>
+          <div class="process-card">
+            <span class="process-index">02</span>
+            <h3>Dépôt ou envoi sécurisé</h3>
+            <p>Passez à l’atelier sans attente ou expédiez votre appareil avec notre bordereau recommandé.</p>
+          </div>
+          <div class="process-card">
+            <span class="process-index">03</span>
+            <h3>Réparation &amp; 25 tests</h3>
+            <p>Pièces certifiées posées en salle propre, suivies d’un contrôle tactile, photo, charge et réseau.</p>
+          </div>
+          <div class="process-card">
+            <span class="process-index">04</span>
+            <h3>Restitution garantie</h3>
+            <p>Vous récupérez votre appareil prêt à l’emploi avec une facture nominative et une garantie 12 mois.</p>
+          </div>
+        </div>
+
+        <div class="guarantees-grid">
+          <div class="guarantee-card">
+            <span class="guarantee-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                <path d="M9 12l2 2 4-4"></path>
+              </svg>
+            </span>
+            <h3>Pièces certifiées</h3>
+            <p>Écrans et batteries sélectionnés auprès de fournisseurs contrôlés pour un rendu fidèle à l’origine.</p>
+          </div>
+          <div class="guarantee-card">
+            <span class="guarantee-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="11" width="18" height="10" rx="2"></rect>
+                <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+              </svg>
+            </span>
+            <h3>Données protégées (RGPD)</h3>
+            <p>Confidentialité stricte de vos fichiers pendant toute réparation matérielle ou réinitialisation.</p>
+          </div>
+          <div class="guarantee-card">
+            <span class="guarantee-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"></circle>
+                <path d="M12 6v6l4 2"></path>
+              </svg>
+            </span>
+            <h3>Respect des délais</h3>
+            <p>La majorité des smartphones sont rendus dans la journée, souvent en moins d’une heure.</p>
+          </div>
+          <div class="guarantee-card">
+            <span class="guarantee-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+              </svg>
+            </span>
+            <h3>Prix annoncé = prix payé</h3>
+            <p>Aucune réparation additionnelle n’est lancée sans votre accord explicite par téléphone ou SMS.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         FAQ
+         =================================================================== -->
+    <section class="section section-surface" id="faq">
+      <div class="container">
+        <div class="section-head center">
+          <span class="kicker">Questions fréquentes</span>
+          <h2 class="section-title">Tout savoir avant de déposer votre appareil</h2>
+        </div>
+
+        <div class="faq-list" id="faqList"></div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         CTA Band
+         =================================================================== -->
+    <section class="section" style="padding-bottom: 24px;">
+      <div class="container">
+        <div class="cta-band">
+          <div>
+            <h2>Un écran brisé ou un appareil à réinitialiser ?</h2>
+            <p>Découvrez nos solutions de réparation et obtenez un devis adapté à votre appareil.</p>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:12px;">
+            <a href="devis.html" class="btn btn-white btn-lg">Faire mon devis gratuit</a>
+            <a href="tel:+33662509694" class="btn btn-secondary btn-lg" style="background:rgba(255,255,255,0.12); color:#fff; border-color:rgba(255,255,255,0.3);">
+              06 62 50 96 94
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =====================================================================
+       Footer
+       ===================================================================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <a href="index.html#top" class="brand" style="margin-bottom: 14px;">
+            <span class="brand-mark" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="6" y="2.5" width="12" height="19" rx="2.5"></rect>
+                <path d="M10.5 18h3"></path>
+                <path d="M9.5 10.5l1.8 1.8 3.7-3.8"></path>
+              </svg>
+            </span>
+            <span>Réparatek<span class="brand-dot">.</span></span>
+          </a>
+          <p style="max-width: 320px;">
+            Atelier indépendant spécialisé dans la réparation de smartphones, tablettes, réinitialisation et sauvegarde de données.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Services</h4>
+          <ul>
+            <li><a href="devis.html?category=phone">Réparation téléphones</a></li>
+            <li><a href="devis.html?category=tablet">Réparation tablettes</a></li>
+            <li><a href="devis.html?category=software">Réinitialisation usine</a></li>
+            <li><a href="devis.html?category=software">Transfert de données</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Navigation</h4>
+          <ul>
+            <li><a href="tarifs.html">Tarifs</a></li>
+            <li><a href="devis.html">Devis en ligne</a></li>
+            <li><a href="#methode">Notre méthode</a></li>
+            <li><a href="#faq">Questions fréquentes</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Atelier &amp; Contact</h4>
+          <ul>
+            <li>12 rue de l’Embellie, 56100 Lorient</li>
+            <li>Lun – Sam : 9 h 30 – 19 h 00</li>
+            <li><a href="tel:+33662509694">06 62 50 96 94</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 Réparatek. Tous droits réservés.</span>
+        <span>Réparation de téléphones et tablettes à Lorient.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast feedback -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script defer src="data.js"></script>
+  <script defer src="app.js"></script>
+</body>
+</html>
