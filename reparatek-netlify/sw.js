@@ -1,10 +1,11 @@
 'use strict';
 
-const CACHE_NAME = 'reparatek-shell-v2';
+const CACHE_NAME = 'reparatek-shell-v3';
 const APP_SHELL = [
   './index.html',
   './a-propos.html',
   './reprise.html',
+  './reconditionne.html',
   './devis.html',
   './styles.css',
   './data.js',
