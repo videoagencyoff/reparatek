@@ -137,14 +137,14 @@ button {
 }
 
 .btn-primary {
-  background: var(--primary);
+  background: linear-gradient(135deg, var(--accent), var(--primary));
   color: #ffffff;
-  box-shadow: 0 6px 18px -6px rgba(11, 95, 255, 0.55);
+  box-shadow: 0 6px 18px -6px rgba(8, 120, 255, 0.55);
 }
 
 .btn-primary:hover {
   background: var(--primary-hover);
-  box-shadow: 0 8px 22px -6px rgba(11, 95, 255, 0.65);
+  box-shadow: 0 8px 22px -6px rgba(8, 120, 255, 0.65);
   transform: translateY(-1px);
 }
 
@@ -269,7 +269,7 @@ button {
   color: #fff;
   display: grid;
   place-items: center;
-  box-shadow: 0 6px 14px -6px rgba(11, 95, 255, 0.65);
+  box-shadow: 0 6px 14px -6px rgba(8, 120, 255, 0.65);
 }
 
 .brand-dot {
@@ -738,7 +738,7 @@ button {
 
 .search-box input:focus {
   border-color: var(--primary);
-  box-shadow: 0 0 0 3px rgba(11, 95, 255, 0.14);
+  box-shadow: 0 0 0 3px rgba(8, 120, 255, 0.14);
 }
 
 .catalog-grid {
@@ -1013,7 +1013,7 @@ button {
 .wizard-progress li.is-current > span,
 .wizard-progress li.is-complete > span {
   border-color: var(--primary);
-  background: var(--primary);
+  background: linear-gradient(135deg, var(--accent), var(--primary));
   color: #fff;
 }
 
@@ -1169,7 +1169,7 @@ button {
 }
 
 .device-choice:focus-visible {
-  outline: 3px solid rgba(11, 95, 255, 0.2);
+  outline: 3px solid rgba(8, 120, 255, 0.2);
   outline-offset: 2px;
 }
 
@@ -1491,6 +1491,7 @@ button {
   color: #f8fafc;
   border-radius: var(--radius-lg);
   padding: 26px;
+  border: 1px solid rgba(0, 200, 242, 0.28);
   box-shadow: var(--shadow-lg);
 }
 
@@ -1500,7 +1501,7 @@ button {
   justify-content: space-between;
   gap: 12px;
   padding-bottom: 18px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  border-bottom: 1px solid rgba(0, 200, 242, 0.24);
 }
 
 .summary-label {
@@ -1508,7 +1509,7 @@ button {
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  color: #93c5fd;
+  color: #00c8f2;
   display: block;
   margin-bottom: 4px;
 }
@@ -1624,7 +1625,7 @@ button {
 
 .summary-total-box {
   padding-top: 16px;
-  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  border-top: 1px solid rgba(0, 200, 242, 0.24);
   margin-bottom: 18px;
 }
 
@@ -1661,8 +1662,8 @@ button {
   gap: 6px;
   padding: 5px 10px;
   border-radius: var(--radius-pill);
-  background: rgba(255, 255, 255, 0.08);
-  color: #e2e8f0;
+  background: rgba(8, 120, 255, 0.16);
+  color: #d8f6ff;
   font-size: 12px;
   font-weight: 500;
 }
@@ -1677,14 +1678,14 @@ button {
 
 .btn-summary-pdf {
   margin-top: 10px;
-  background: rgba(255, 255, 255, 0.08);
-  color: #f8fafc;
-  border-color: rgba(255, 255, 255, 0.22);
+  background: rgba(0, 200, 242, 0.08);
+  color: #b6f2ff;
+  border-color: rgba(0, 200, 242, 0.4);
 }
 
 .btn-summary-pdf:hover {
-  background: rgba(255, 255, 255, 0.16);
-  border-color: rgba(255, 255, 255, 0.4);
+  background: rgba(0, 200, 242, 0.16);
+  border-color: rgba(0, 200, 242, 0.65);
   color: #ffffff;
 }
 
@@ -2515,7 +2516,7 @@ html[data-theme='dark'] .hero-process {
 }
 
 html[data-theme='dark'] .summary-card {
-  background: #070c16;
+  background: linear-gradient(155deg, #10243a 0%, #08111f 82%);
 }
 
 html[data-theme='dark'] .mobile-nav,

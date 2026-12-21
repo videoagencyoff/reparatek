@@ -62,6 +62,57 @@
     return bytes;
   }
 
+  function bytesToBinaryString(bytes) {
+    let result = '';
+    const chunkSize = 0x8000;
+    for (let i = 0; i < bytes.length; i += chunkSize) {
+      result += String.fromCharCode.apply(null, bytes.subarray(i, i + chunkSize));
+    }
+    return result;
+  }
+
+  const scriptUrl = document.currentScript ? document.currentScript.src : window.location.href;
+  const logoUrl = new URL('./reparatek-logo.svg', scriptUrl).href;
+  let logoRgbPromise = null;
+
+  function loadLogoRgb() {
+    if (!logoRgbPromise) {
+      logoRgbPromise = new Promise((resolve, reject) => {
+        const image = new Image();
+        image.onload = () => {
+          try {
+            const width = 800;
+            const height = 300;
+            const canvas = document.createElement('canvas');
+            canvas.width = width;
+            canvas.height = height;
+            const context = canvas.getContext('2d', { willReadFrequently: true });
+            if (!context) throw new Error('Impossible de préparer le logo pour le PDF.');
+            context.fillStyle = '#f6faff';
+            context.fillRect(0, 0, width, height);
+            context.drawImage(image, 0, 0, width, height);
+            const rgba = context.getImageData(0, 0, width, height).data;
+            const rgb = new Uint8Array(width * height * 3);
+            for (let source = 0, target = 0; source < rgba.length; source += 4) {
+              rgb[target++] = rgba[source];
+              rgb[target++] = rgba[source + 1];
+              rgb[target++] = rgba[source + 2];
+            }
+            resolve(rgb);
+          } catch (error) {
+            reject(error);
+          }
+        };
+        image.onerror = () => reject(new Error('Impossible de charger le logo Réparatek.'));
+        image.src = logoUrl;
+      }).catch((error) => {
+        logoRgbPromise = null;
+        throw error;
+      });
+    }
+    return logoRgbPromise;
+  }
+
   function fmtEuro(val) {
     if (val === 0) return 'Offert*';
     const num = Math.round(Number(val) || 0);
@@ -112,7 +163,7 @@
     return rem > 0 ? `${h} h ${String(rem).padStart(2, '0')}` : `${h} h`;
   }
 
-  function buildQuotePdfBytes(quote) {
+  function buildQuotePdfBytes(quote, logoRgb) {
     // Dimensions A4 en points (72 pt/in)
     const W = 595.28;
     const H = 841.89;
@@ -138,29 +189,36 @@
     };
 
     // Palette Réparatek
-    const C_PRIMARY = [0.043, 0.373, 1.0];      // #0B5FFF
-    const C_INK = [0.059, 0.090, 0.165];        // #0F172A
+    const C_PRIMARY = [0.031, 0.471, 1.0];      // #0878FF
+    const C_CYAN = [0.0, 0.784, 0.949];         // #00C8F2
+    const C_INK = [0.031, 0.067, 0.122];        // #08111F
     const C_SEC = [0.200, 0.255, 0.333];        // #334155
     const C_MUTED = [0.392, 0.455, 0.545];      // #64748B
     const C_BORDER = [0.886, 0.910, 0.941];     // #E2E8F0
-    const C_SUBTLE = [0.945, 0.957, 0.976];     // #F1F4F9
+    const C_SUBTLE = [0.965, 0.980, 1.0];       // #F6FAFF
     const C_EMERALD = [0.051, 0.580, 0.408];    // #0D9468
     const C_EMERALD_BG = [0.925, 0.992, 0.961]; // #ECFDF5
 
     // Bandeau supérieur
-    setFill(...C_PRIMARY);
+    setFill(...C_SUBTLE);
     rectFill(0, H - 108, W, 108);
+    setFill(...C_PRIMARY);
+    rectFill(0, H - 108, W, 3);
+    setFill(...C_CYAN);
+    rectFill(0, H - 105, W, 1.5);
 
-    // Logo / Nom de marque
-    setFill(1, 1, 1);
-    text('Réparatek.', M, H - 52, 24, 'F2');
-    setFill(0.84, 0.90, 1.0);
-    text('Réparation téléphones, tablettes & réinitialisation', M, H - 72, 10.5, 'F1');
+    // Logo
+    if (logoRgb) {
+      cmds.push(`q 176 0 0 66 ${M.toFixed(2)} ${(H - 90).toFixed(2)} cm /Logo Do Q`);
+    } else {
+      setFill(...C_INK);
+      text('Réparatek.', M, H - 55, 24, 'F2');
+    }
 
     // Badge DEVIS à droite
-    setFill(1, 1, 1);
+    setFill(...C_PRIMARY);
     textRight('DEVIS ESTIMATIF', W - M, H - 48, 16, 'F2');
-    setFill(0.84, 0.90, 1.0);
+    setFill(...C_SEC);
     textRight(`Réf. : ${quote.ref || 'ESTIMATION'}`, W - M, H - 66, 10, 'F1');
     textRight(`Date : ${quote.createdAtLabel || new Date().toLocaleDateString('fr-FR')}`, W - M, H - 81, 10, 'F1');
 
@@ -204,9 +262,9 @@
     y -= 104;
 
     // Bandeau Appareil concerné
-    setFill(0.933, 0.957, 1.0);
+    setFill(...C_SUBTLE);
     rectFill(M, y - 26, CW, 36);
-    setStroke(0.75, 0.84, 1.0);
+    setStroke(...C_CYAN);
     rectStroke(M, y - 26, CW, 36, 0.8);
     setFill(...C_PRIMARY);
     text('APPAREIL', M + 14, y - 12, 8.5, 'F2');
@@ -218,7 +276,7 @@
     y -= 58;
 
     // En-tête du tableau
-    setFill(...C_INK);
+    setFill(...C_PRIMARY);
     rectFill(M, y - 8, CW, 24);
     setFill(1, 1, 1);
     text('DÉSIGNATION DE L’INTERVENTION', M + 12, y, 8.8, 'F2');
@@ -296,9 +354,9 @@
     y -= 6;
 
     // Encadré Total TTC
-    setFill(...C_INK);
+    setFill(...C_PRIMARY);
     rectFill(M + CW - 245, y - 34, 245, 52);
-    setFill(0.75, 0.84, 1.0);
+    setFill(...C_CYAN);
     text('TOTAL ESTIMÉ TTC', M + CW - 230, y - 2, 8.8, 'F2');
     setFill(1, 1, 1);
     textRight(fmtEuro(quote.total), W - M - 14, y - 22, 18, 'F2');
@@ -368,11 +426,16 @@
     const objects = [
       '1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n',
       '2 0 obj\n<< /Type /Pages /Kids [3 0 R] /Count 1 >>\nendobj\n',
-      `3 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${W.toFixed(2)} ${H.toFixed(2)}] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Contents 6 0 R >>\nendobj\n`,
+      `3 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${W.toFixed(2)} ${H.toFixed(2)}] /Resources << /Font << /F1 4 0 R /F2 5 0 R >>${logoRgb ? ' /XObject << /Logo 7 0 R >>' : ''} >> /Contents 6 0 R >>\nendobj\n`,
       '4 0 obj\n<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>\nendobj\n',
       '5 0 obj\n<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>\nendobj\n',
       `6 0 obj\n<< /Length ${streamBytesLen} >>\nstream\n${streamStr}\nendstream\nendobj\n`
     ];
+    if (logoRgb) {
+      objects.push(
+        `7 0 obj\n<< /Type /XObject /Subtype /Image /Width 800 /Height 300 /ColorSpace /DeviceRGB /BitsPerComponent 8 /Length ${logoRgb.length} >>\nstream\n${bytesToBinaryString(logoRgb)}\nendstream\nendobj\n`
+      );
+    }
 
     let pdf = '%PDF-1.4\n%\xE2\xE3\xCF\xD3\n';
     const offsets = [0];
@@ -392,8 +455,9 @@
     return stringToBytes(pdf);
   }
 
-  function downloadQuotePdf(quote) {
-    const bytes = buildQuotePdfBytes(quote);
+  async function downloadQuotePdf(quote) {
+    const logoRgb = await loadLogoRgb();
+    const bytes = buildQuotePdfBytes(quote, logoRgb);
     const blob = new Blob([bytes], { type: 'application/pdf' });
     const url = URL.createObjectURL(blob);
     const safeRef = String(quote.ref || 'estimation')

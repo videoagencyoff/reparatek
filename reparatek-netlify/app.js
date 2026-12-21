@@ -910,8 +910,12 @@
         showToast('Module PDF indisponible');
         return;
       }
-      const filename = window.REPARATEK_PDF.downloadQuotePdf(quoteObj);
-      showToast(`PDF téléchargé : ${filename}`);
+      window.REPARATEK_PDF.downloadQuotePdf(quoteObj)
+        .then((filename) => showToast(`PDF téléchargé : ${filename}`))
+        .catch((error) => {
+          console.error('Échec de la génération du PDF Réparatek.', error);
+          showToast('Impossible de générer le PDF. Réessayez.');
+        });
     }
 
     $('#downloadDraftPdfBtn').addEventListener('click', () => {
