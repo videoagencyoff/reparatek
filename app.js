@@ -16,6 +16,13 @@
     'other-phone': '+',
     oppo: 'O',
     huawei: 'H',
+    oneplus: '1',
+    motorola: 'M',
+    honor: 'H',
+    realme: 'R',
+    nothing: 'N',
+    sony: 'S',
+    vivo: 'V',
     redmi: 'R',
     poco: 'P',
     ipad: 'A',
@@ -23,6 +30,12 @@
     'xiaomi-tablet': 'X',
     'redmi-tablet': 'R',
     'lenovo-tablet': 'L',
+    'huawei-tablet': 'H',
+    'honor-tablet': 'H',
+    'amazon-tablet': 'A',
+    'surface-tablet': 'M',
+    'google-tablet': 'G',
+    'oneplus-tablet': '1',
     'other-tablet': '+',
     ios: 'A',
     android: 'A'
@@ -367,7 +380,7 @@
       bundleHint.hidden = true;
     } else {
       discountRow.hidden = true;
-      bundleHint.hidden = q.paidCount >= 2;
+      bundleHint.hidden = q.paidCount === 0 || q.paidCount >= 2;
     }
 
     // Bonus Réparation (-25 €)
@@ -585,16 +598,13 @@
     $('#devis').scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
-  function setDeviceCategory(category, defaultRepairId) {
+  function setDeviceCategory(category) {
     state.deviceCategory = category;
     $('#modelSearch').value = '';
     const brands = getBrands();
     state.brandId = brands[0].id;
     state.modelId = brands[0].models[0].id;
     sanitizeSelections();
-    if (defaultRepairId && state.selectedRepairs.size === 0) {
-      state.selectedRepairs.add(defaultRepairId);
-    }
     renderAllQuoteUI();
     goToWizardStep(1);
   }
@@ -617,20 +627,13 @@
   function initializeQuotePage() {
     const params = new URLSearchParams(window.location.search);
     const requestedCategory = params.get('category');
-    const requestedRepair = DATA.repairs.find((repair) => repair.id === params.get('repair'));
-    let category = DATA.brandsByCategory[requestedCategory] ? requestedCategory : 'phone';
-
-    if (requestedRepair && !requestedRepair.applicableTo.includes(category)) {
-      category = requestedRepair.applicableTo[0];
-    }
+    const category = DATA.brandsByCategory[requestedCategory] ? requestedCategory : 'phone';
 
     state.deviceCategory = category;
     const firstBrand = getBrands()[0];
     state.brandId = firstBrand.id;
     state.modelId = firstBrand.models[0].id;
     state.selectedRepairs.clear();
-    const defaultRepairs = { phone: 'screen-phone', tablet: 'screen-tablet', software: 'factory-reset' };
-    state.selectedRepairs.add(requestedRepair ? requestedRepair.id : defaultRepairs[category]);
 
     sanitizeSelections();
     renderAllQuoteUI();
@@ -658,8 +661,7 @@
     $$('.seg-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
         const cat = btn.dataset.deviceCategory;
-        const defaults = { phone: 'screen-phone', tablet: 'screen-tablet', software: 'factory-reset' };
-        setDeviceCategory(cat, defaults[cat]);
+        setDeviceCategory(cat);
       });
     });
 

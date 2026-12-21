@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -8,6 +8,8 @@
     name="description"
     content="Choisissez votre téléphone ou tablette, sélectionnez une intervention et recevez votre devis Réparatek."
   />
+  <meta name="theme-color" content="#0b1120" />
+  <link rel="manifest" href="manifest.webmanifest" />
   <link
     rel="icon"
     type="image/svg+xml"
@@ -45,9 +47,8 @@
 
       <nav class="nav-links" aria-label="Navigation principale">
         <a href="index.html#services">Services</a>
-        <a href="tarifs.html">Tarifs</a>
-        <a href="#devis">Devis en ligne</a>
-        <a href="index.html#methode">Notre méthode</a>
+        <a href="a-propos.html">À propos</a>
+        <a href="reprise.html">Reprise</a>
         <a href="index.html#faq">FAQ</a>
       </nav>
 
@@ -57,7 +58,7 @@
           <span class="saved-badge" id="savedQuotesBadge" hidden>0</span>
         </button>
         <a href="#devis" class="btn btn-primary btn-sm">
-          Estimer mon prix
+          Obtenir un devis
           <span class="quote-pill-count" id="headerQuoteCount" hidden>0</span>
         </a>
         <button type="button" class="mobile-toggle" id="mobileMenuBtn" aria-label="Ouvrir le menu" aria-expanded="false">
@@ -72,10 +73,10 @@
 
   <nav class="mobile-nav" id="mobileNav" aria-label="Menu mobile">
     <a href="index.html#services">Services</a>
-    <a href="tarifs.html">Tarifs</a>
-    <a href="#devis">Demande de devis gratuit</a>
-    <a href="index.html#methode">Notre méthode</a>
+    <a href="a-propos.html">À propos</a>
+    <a href="reprise.html">Reprise de votre appareil</a>
     <a href="index.html#faq">FAQ</a>
+    <button type="button" class="install-app-btn btn btn-soft btn-block" hidden>Installer l’application</button>
     <button type="button" class="btn btn-soft btn-block" id="mobileSavedQuotesBtn">Mes devis enregistrés</button>
   </nav>
   <main id="top">
@@ -357,9 +358,9 @@
         <div class="footer-col">
           <h4>Navigation</h4>
           <ul>
-            <li><a href="tarifs.html">Tarifs</a></li>
-            <li><a href="#devis">Devis en ligne</a></li>
-            <li><a href="index.html#methode">Notre méthode</a></li>
+            <li><a href="a-propos.html">À propos</a></li>
+            <li><a href="reprise.html">Reprise de votre appareil</a></li>
+            <li><a href="#devis">Obtenir un devis</a></li>
             <li><a href="index.html#faq">Questions fréquentes</a></li>
           </ul>
         </div>
@@ -437,5 +438,6 @@
   <script defer src="data.js"></script>
   <script defer src="pdf.js"></script>
   <script defer src="app.js"></script>
+  <script defer src="site-features.js"></script>
 </body>
 </html>

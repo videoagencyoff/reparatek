@@ -243,6 +243,110 @@ window.REPARATEK_DATA = {
         ]
       },
       {
+        id: 'oneplus',
+        name: 'OnePlus',
+        models: [
+          { id: 'oneplus-13', name: 'OnePlus 13', mult: 1.45, softMult: 1.0 },
+          { id: 'oneplus-13r', name: 'OnePlus 13R', mult: 1.15, softMult: 1.0 },
+          { id: 'oneplus-12', name: 'OnePlus 12', mult: 1.35, softMult: 1.0 },
+          { id: 'oneplus-12r', name: 'OnePlus 12R', mult: 1.05, softMult: 1.0 },
+          { id: 'oneplus-11', name: 'OnePlus 11', mult: 1.2, softMult: 1.0 },
+          { id: 'oneplus-nord-4', name: 'OnePlus Nord 4', mult: 0.95, softMult: 1.0 },
+          { id: 'oneplus-nord-3', name: 'OnePlus Nord 3', mult: 0.9, softMult: 1.0 },
+          { id: 'oneplus-nord-ce4', name: 'OnePlus Nord CE4', mult: 0.75, softMult: 1.0 },
+          { id: 'oneplus-other', name: 'Autre modèle OnePlus (à préciser)', mult: 0.95, softMult: 1.0, custom: true }
+        ]
+      },
+      {
+        id: 'motorola',
+        name: 'Motorola',
+        models: [
+          { id: 'motorola-edge-60-pro', name: 'Motorola Edge 60 Pro', mult: 1.05, softMult: 1.0 },
+          { id: 'motorola-edge-60', name: 'Motorola Edge 60', mult: 0.9, softMult: 1.0 },
+          { id: 'motorola-edge-50-ultra', name: 'Motorola Edge 50 Ultra', mult: 1.15, softMult: 1.0 },
+          { id: 'motorola-edge-50-pro', name: 'Motorola Edge 50 Pro', mult: 1.0, softMult: 1.0 },
+          { id: 'motorola-edge-50-neo', name: 'Motorola Edge 50 Neo', mult: 0.82, softMult: 1.0 },
+          { id: 'motorola-razr-60-ultra', name: 'Motorola Razr 60 Ultra', mult: 1.5, softMult: 1.0 },
+          { id: 'motorola-razr-50-ultra', name: 'Motorola Razr 50 Ultra', mult: 1.4, softMult: 1.0 },
+          { id: 'motorola-razr-50', name: 'Motorola Razr 50', mult: 1.2, softMult: 1.0 },
+          { id: 'motorola-moto-g85', name: 'Moto G85', mult: 0.72, softMult: 1.0 },
+          { id: 'motorola-moto-g75', name: 'Moto G75', mult: 0.7, softMult: 1.0 },
+          { id: 'motorola-other', name: 'Autre modèle Motorola (à préciser)', mult: 0.85, softMult: 1.0, custom: true }
+        ]
+      },
+      {
+        id: 'honor',
+        name: 'HONOR',
+        models: [
+          { id: 'honor-magic7-pro', name: 'HONOR Magic7 Pro', mult: 1.45, softMult: 1.0 },
+          { id: 'honor-magic7-lite', name: 'HONOR Magic7 Lite', mult: 0.9, softMult: 1.0 },
+          { id: 'honor-magic-v3', name: 'HONOR Magic V3', mult: 1.8, softMult: 1.0 },
+          { id: 'honor-magic6-pro', name: 'HONOR Magic6 Pro', mult: 1.35, softMult: 1.0 },
+          { id: 'honor-400-pro', name: 'HONOR 400 Pro', mult: 1.15, softMult: 1.0 },
+          { id: 'honor-400', name: 'HONOR 400', mult: 0.95, softMult: 1.0 },
+          { id: 'honor-200-pro', name: 'HONOR 200 Pro', mult: 1.05, softMult: 1.0 },
+          { id: 'honor-200', name: 'HONOR 200', mult: 0.9, softMult: 1.0 },
+          { id: 'honor-x9c', name: 'HONOR X9c', mult: 0.78, softMult: 1.0 },
+          { id: 'honor-other', name: 'Autre modèle HONOR (à préciser)', mult: 0.9, softMult: 1.0, custom: true }
+        ]
+      },
+      {
+        id: 'realme',
+        name: 'realme',
+        models: [
+          { id: 'realme-gt-7-pro', name: 'realme GT 7 Pro', mult: 1.25, softMult: 1.0 },
+          { id: 'realme-gt-6', name: 'realme GT 6', mult: 1.05, softMult: 1.0 },
+          { id: 'realme-gt-6t', name: 'realme GT 6T', mult: 0.9, softMult: 1.0 },
+          { id: 'realme-14-pro-plus', name: 'realme 14 Pro+', mult: 0.95, softMult: 1.0 },
+          { id: 'realme-14-pro', name: 'realme 14 Pro', mult: 0.85, softMult: 1.0 },
+          { id: 'realme-13-pro-plus', name: 'realme 13 Pro+', mult: 0.95, softMult: 1.0 },
+          { id: 'realme-12-pro-plus', name: 'realme 12 Pro+', mult: 0.9, softMult: 1.0 },
+          { id: 'realme-12-pro', name: 'realme 12 Pro', mult: 0.8, softMult: 1.0 },
+          { id: 'realme-c75', name: 'realme C75', mult: 0.65, softMult: 1.0 },
+          { id: 'realme-other', name: 'Autre modèle realme (à préciser)', mult: 0.82, softMult: 1.0, custom: true }
+        ]
+      },
+      {
+        id: 'nothing',
+        name: 'Nothing',
+        models: [
+          { id: 'nothing-phone-3', name: 'Nothing Phone (3)', mult: 1.3, softMult: 1.0 },
+          { id: 'nothing-phone-3a-pro', name: 'Nothing Phone (3a) Pro', mult: 1.0, softMult: 1.0 },
+          { id: 'nothing-phone-3a', name: 'Nothing Phone (3a)', mult: 0.88, softMult: 1.0 },
+          { id: 'nothing-phone-2a-plus', name: 'Nothing Phone (2a) Plus', mult: 0.9, softMult: 1.0 },
+          { id: 'nothing-phone-2a', name: 'Nothing Phone (2a)', mult: 0.82, softMult: 1.0 },
+          { id: 'nothing-phone-2', name: 'Nothing Phone (2)', mult: 1.05, softMult: 1.0 },
+          { id: 'nothing-phone-1', name: 'Nothing Phone (1)', mult: 0.85, softMult: 1.0 },
+          { id: 'nothing-other', name: 'Autre modèle Nothing (à préciser)', mult: 0.9, softMult: 1.0, custom: true }
+        ]
+      },
+      {
+        id: 'sony',
+        name: 'Sony Xperia',
+        models: [
+          { id: 'sony-xperia-1-vii', name: 'Xperia 1 VII', mult: 1.5, softMult: 1.0 },
+          { id: 'sony-xperia-1-vi', name: 'Xperia 1 VI', mult: 1.4, softMult: 1.0 },
+          { id: 'sony-xperia-1-v', name: 'Xperia 1 V', mult: 1.3, softMult: 1.0 },
+          { id: 'sony-xperia-5-v', name: 'Xperia 5 V', mult: 1.2, softMult: 1.0 },
+          { id: 'sony-xperia-10-vi', name: 'Xperia 10 VI', mult: 0.85, softMult: 1.0 },
+          { id: 'sony-xperia-10-v', name: 'Xperia 10 V', mult: 0.8, softMult: 1.0 },
+          { id: 'sony-other', name: 'Autre modèle Sony Xperia (à préciser)', mult: 0.95, softMult: 1.0, custom: true }
+        ]
+      },
+      {
+        id: 'vivo',
+        name: 'vivo',
+        models: [
+          { id: 'vivo-x200-pro', name: 'vivo X200 Pro', mult: 1.4, softMult: 1.0 },
+          { id: 'vivo-x200', name: 'vivo X200', mult: 1.2, softMult: 1.0 },
+          { id: 'vivo-v50', name: 'vivo V50', mult: 0.95, softMult: 1.0 },
+          { id: 'vivo-v40-pro', name: 'vivo V40 Pro', mult: 1.0, softMult: 1.0 },
+          { id: 'vivo-v40', name: 'vivo V40', mult: 0.85, softMult: 1.0 },
+          { id: 'vivo-y200', name: 'vivo Y200', mult: 0.7, softMult: 1.0 },
+          { id: 'vivo-other', name: 'Autre modèle vivo (à préciser)', mult: 0.85, softMult: 1.0, custom: true }
+        ]
+      },
+      {
         id: 'other-phone',
         name: 'Autre marque',
         models: [
@@ -344,6 +448,70 @@ window.REPARATEK_DATA = {
           { id: 'lenovo-tab-m10', name: 'Lenovo Tab M10 (3e gén.)', mult: 0.72, softMult: 1.0 },
           { id: 'lenovo-legion-y700', name: 'Lenovo Legion Tab / Y700', mult: 1.0, softMult: 1.0 },
           { id: 'lenovo-tab', name: 'Autre Lenovo Tab (à préciser)', mult: 0.8, softMult: 1.0, custom: true }
+        ]
+      },
+      {
+        id: 'huawei-tablet',
+        name: 'Huawei MatePad',
+        models: [
+          { id: 'huawei-matepad-pro-13-2', name: 'Huawei MatePad Pro 13.2"', mult: 1.4, softMult: 1.0 },
+          { id: 'huawei-matepad-pro-12-2', name: 'Huawei MatePad Pro 12.2"', mult: 1.3, softMult: 1.0 },
+          { id: 'huawei-matepad-11-5-s', name: 'Huawei MatePad 11.5" S', mult: 1.05, softMult: 1.0 },
+          { id: 'huawei-matepad-11-5', name: 'Huawei MatePad 11.5"', mult: 0.95, softMult: 1.0 },
+          { id: 'huawei-matepad-se-11', name: 'Huawei MatePad SE 11"', mult: 0.78, softMult: 1.0 },
+          { id: 'huawei-tablet-other', name: 'Autre modèle Huawei MatePad (à préciser)', mult: 0.9, softMult: 1.0, custom: true }
+        ]
+      },
+      {
+        id: 'honor-tablet',
+        name: 'HONOR Pad',
+        models: [
+          { id: 'honor-magicpad-2', name: 'HONOR MagicPad 2', mult: 1.2, softMult: 1.0 },
+          { id: 'honor-pad-9', name: 'HONOR Pad 9', mult: 0.95, softMult: 1.0 },
+          { id: 'honor-pad-x9a', name: 'HONOR Pad X9a', mult: 0.78, softMult: 1.0 },
+          { id: 'honor-pad-x9', name: 'HONOR Pad X9', mult: 0.75, softMult: 1.0 },
+          { id: 'honor-tablet-other', name: 'Autre modèle HONOR Pad (à préciser)', mult: 0.85, softMult: 1.0, custom: true }
+        ]
+      },
+      {
+        id: 'amazon-tablet',
+        name: 'Amazon Fire',
+        models: [
+          { id: 'fire-max-11', name: 'Amazon Fire Max 11', mult: 0.85, softMult: 1.0 },
+          { id: 'fire-hd-10-2023', name: 'Amazon Fire HD 10 (2023)', mult: 0.72, softMult: 1.0 },
+          { id: 'fire-hd-10-2021', name: 'Amazon Fire HD 10 (2021)', mult: 0.65, softMult: 1.0 },
+          { id: 'fire-hd-8-2024', name: 'Amazon Fire HD 8 (2024)', mult: 0.62, softMult: 1.0 },
+          { id: 'fire-tablet-other', name: 'Autre modèle Amazon Fire (à préciser)', mult: 0.7, softMult: 1.0, custom: true }
+        ]
+      },
+      {
+        id: 'surface-tablet',
+        name: 'Microsoft Surface',
+        models: [
+          { id: 'surface-pro-11', name: 'Surface Pro (11e édition)', mult: 1.5, softMult: 1.0 },
+          { id: 'surface-pro-10', name: 'Surface Pro 10', mult: 1.45, softMult: 1.0 },
+          { id: 'surface-pro-9', name: 'Surface Pro 9', mult: 1.35, softMult: 1.0 },
+          { id: 'surface-go-4', name: 'Surface Go 4', mult: 0.95, softMult: 1.0 },
+          { id: 'surface-go-3', name: 'Surface Go 3', mult: 0.85, softMult: 1.0 },
+          { id: 'surface-tablet-other', name: 'Autre modèle Surface (à préciser)', mult: 1.0, softMult: 1.0, custom: true }
+        ]
+      },
+      {
+        id: 'google-tablet',
+        name: 'Google Pixel Tablet',
+        models: [
+          { id: 'google-pixel-tablet', name: 'Google Pixel Tablet', mult: 1.0, softMult: 1.0 },
+          { id: 'google-tablet-other', name: 'Autre tablette Google (à préciser)', mult: 1.0, softMult: 1.0, custom: true }
+        ]
+      },
+      {
+        id: 'oneplus-tablet',
+        name: 'OnePlus Pad',
+        models: [
+          { id: 'oneplus-pad-2', name: 'OnePlus Pad 2', mult: 1.15, softMult: 1.0 },
+          { id: 'oneplus-pad', name: 'OnePlus Pad', mult: 1.0, softMult: 1.0 },
+          { id: 'oneplus-pad-go', name: 'OnePlus Pad Go', mult: 0.8, softMult: 1.0 },
+          { id: 'oneplus-tablet-other', name: 'Autre modèle OnePlus Pad (à préciser)', mult: 0.9, softMult: 1.0, custom: true }
         ]
       },
       {
@@ -683,6 +851,22 @@ window.REPARATEK_DATA = {
     {
       q: 'Que se passe-t-il si mon appareil n’est finalement pas réparable ?',
       a: 'Aucune facturation de réparation. Seul un diagnostic hors prise en charge (25 €) s’applique si vous ne poursuivez pas. Nous vous aidons également à récupérer vos données lorsque cela reste techniquement possible.'
+    },
+    {
+      q: 'Mon modèle n’apparaît pas dans la liste : puis-je demander une réparation ?',
+      a: 'Oui. Choisissez « Autre modèle » dans le devis et indiquez la référence exacte de votre appareil. Le tarif affiché reste indicatif jusqu’à la vérification du modèle et des pièces disponibles.'
+    },
+    {
+      q: 'Le devis en ligne confirme-t-il un rendez-vous ?',
+      a: 'Non. Le devis en ligne fournit une estimation sans engagement, mais ne réserve pas de créneau. Appelez-nous au 06 62 50 96 94 pour vérifier les disponibilités avant de vous déplacer.'
+    },
+    {
+      q: 'Comment préparer mon appareil avant une réparation ?',
+      a: 'Si l’appareil fonctionne encore, sauvegardez vos données importantes avant le dépôt. Retirez votre carte SIM et vos accessoires, sauf si l’atelier vous demande de les apporter pour effectuer un test.'
+    },
+    {
+      q: 'Le tarif affiché garantit-il que la réparation est possible ?',
+      a: 'Le tarif est une estimation calculée à partir du modèle et de l’intervention sélectionnés. La faisabilité et le prix final peuvent dépendre de l’état de l’appareil et des pièces disponibles ; toute intervention supplémentaire nécessite votre accord.'
     }
   ],
 
