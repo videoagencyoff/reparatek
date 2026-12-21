@@ -55,6 +55,19 @@
   brand.addEventListener('change', updateModels);
   populateBrands();
 
+  const params = new URLSearchParams(window.location.search);
+  const requestedDeviceType = params.get('deviceType');
+  if (requestedDeviceType === 'phone' || requestedDeviceType === 'tablet') {
+    deviceType.value = requestedDeviceType;
+    populateBrands();
+  }
+  const requestedBrand = params.get('brand');
+  if (catalogue.brandsByCategory[deviceType.value].some((item) => item.id === requestedBrand)) {
+    brand.value = requestedBrand;
+    updateModels();
+    model.value = params.get('model') || '';
+  }
+
   form.addEventListener('submit', (event) => {
     event.preventDefault();
     if (!form.reportValidity()) return;

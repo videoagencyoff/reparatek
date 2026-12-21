@@ -639,15 +639,25 @@
     const params = new URLSearchParams(window.location.search);
     const requestedCategory = params.get('category');
     const category = DATA.brandsByCategory[requestedCategory] ? requestedCategory : 'phone';
+    const requestedBrand = params.get('brand');
+    const requestedModel = params.get('model');
+    const requestedRepair = params.get('repair');
+    const brand = DATA.brandsByCategory[category].find((item) => item.id === requestedBrand);
+    const model = brand && brand.models.find((item) => item.id === requestedModel);
+    const repair = DATA.repairs.find((item) => item.id === requestedRepair
+      && item.applicableTo.includes(category));
 
     state.deviceCategory = category;
-    state.brandId = null;
-    state.modelId = null;
+    state.brandId = model ? brand.id : null;
+    state.modelId = model ? model.id : null;
     state.selectedRepairs.clear();
+    if (repair && model) state.selectedRepairs.add(repair.id);
 
     sanitizeSelections();
     renderAllQuoteUI();
-    goToWizardStep(1);
+    const customModel = params.get('customModel');
+    if (model && model.custom && customModel) $('#customModelInput').value = customModel;
+    goToWizardStep(repair && model ? 3 : 1);
     updateSavedBadge();
     bindEvents();
 

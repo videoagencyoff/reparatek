@@ -157,6 +157,48 @@
     <!-- ===================================================================
          3 Piliers de services
          =================================================================== -->
+    <section class="section home-search-section" aria-labelledby="homeSearchTitle">
+      <div class="container">
+        <div class="home-search-card">
+          <div class="home-search-intro">
+            <span class="kicker">Recherche rapide</span>
+            <h2 class="section-title" id="homeSearchTitle">Trouvez l’intervention qu’il vous faut</h2>
+            <p class="section-subtitle">Choisissez votre appareil, sa marque, son modèle et le type d’intervention.</p>
+          </div>
+          <form id="homeSearchForm" class="home-search-form">
+            <div class="field-grid home-search-grid">
+              <div class="field">
+                <label for="homeDeviceType">Type d’appareil</label>
+                <select id="homeDeviceType" name="deviceType" required>
+                  <option value="phone">Téléphone</option>
+                  <option value="tablet">Tablette</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="homeBrand">Marque</label>
+                <select id="homeBrand" name="brand" required>
+                  <option value="">Choisir une marque</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="homeModel">Modèle</label>
+                <select id="homeModel" name="model" required disabled>
+                  <option value="">Choisir un modèle</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="homeIntervention">Type d’intervention</label>
+                <select id="homeIntervention" name="intervention" required>
+                  <option value="">Choisir une intervention</option>
+                </select>
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary btn-lg">Rechercher mon intervention</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
     <section class="section" id="services">
       <div class="container">
         <div class="section-head">
@@ -347,6 +389,7 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script defer src="data.js"></script>
+  <script defer src="home-search.js"></script>
   <script defer src="app.js"></script>
   <script defer src="site-features.js"></script>
 </body>
