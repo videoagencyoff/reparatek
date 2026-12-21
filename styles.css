@@ -1919,6 +1919,11 @@ button {
   color: var(--primary);
 }
 
+.footer-col a.footer-route-btn,
+.footer-col a.footer-route-btn:hover {
+  color: #fff;
+}
+
 .footer-bottom {
   padding-top: 22px;
   display: flex;
