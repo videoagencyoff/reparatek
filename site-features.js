@@ -5,7 +5,7 @@
   const $$ = (selector, root = document) => Array.from(root.querySelectorAll(selector));
   document.documentElement.dataset.theme = 'dark';
   const themeColor = $('meta[name="theme-color"]');
-  if (themeColor) themeColor.content = '#0b1120';
+  if (themeColor) themeColor.content = '#08111f';
 
   let installPrompt = null;
   const installButtons = $$('.install-app-btn');

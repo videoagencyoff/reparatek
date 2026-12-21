@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact — Réparatek Lorient</title>
+  <meta name="description" content="Contactez Réparatek à Lorient au sujet d’une réparation, d’un appareil reconditionné ou d’une reprise." />
+  <meta name="theme-color" content="#08111f" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="pwa-icon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" /></noscript>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html#top" class="brand" aria-label="Réparatek - Accueil">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="2.5"></rect><path d="M10.5 18h3"></path><path d="M9.5 10.5l1.8 1.8 3.7-3.8"></path></svg>
+        </span>
+        <span>Réparatek<span class="brand-dot">.</span></span>
+      </a>
+      <nav class="nav-links" aria-label="Navigation principale">
+        <a href="index.html#services">Services</a>
+        <a href="a-propos.html">À propos</a>
+        <a href="reprise.html">Reprise</a>
+        <a href="reconditionne.html">Reconditionné</a>
+        <a href="contact.html" aria-current="page">Contact</a>
+        <a href="index.html#faq">FAQ</a>
+      </nav>
+      <div class="header-actions">
+        <a href="tel:+33662509694" class="btn btn-primary btn-sm">Appeler l’atelier</a>
+        <button type="button" class="mobile-toggle" id="mobileMenuBtn" aria-label="Ouvrir le menu" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+  <nav class="mobile-nav" id="mobileNav" aria-label="Menu mobile">
+    <a href="index.html#services">Services</a>
+    <a href="a-propos.html">À propos</a>
+    <a href="reprise.html">Reprise de votre appareil</a>
+    <a href="reconditionne.html">Appareils reconditionnés</a>
+    <a href="contact.html" aria-current="page">Contact</a>
+    <a href="tel:+33662509694">Appeler l’atelier</a>
+    <a href="index.html#faq">FAQ</a>
+    <button type="button" class="install-app-btn btn btn-soft btn-block" hidden>Installer l’application</button>
+  </nav>
+  <main id="top">
+    <section class="page-hero">
+      <div class="container">
+        <span class="kicker">Nous contacter</span>
+        <h1 class="section-title">Écrivez à l’atelier Réparatek</h1>
+        <p class="section-subtitle">Décrivez votre besoin et préparez un message à envoyer à l’équipe de Lorient.</p>
+      </div>
+    </section>
+    <section class="section">
+      <div class="container">
+        <form class="tradein-form contact-form" id="contactForm" novalidate>
+          <div class="field-grid">
+            <div class="field">
+              <label for="contactName">Nom complet *</label>
+              <input id="contactName" name="name" type="text" autocomplete="name" required />
+            </div>
+            <div class="field">
+              <label for="contactEmail">Adresse e-mail *</label>
+              <input id="contactEmail" name="email" type="email" autocomplete="email" required />
+            </div>
+            <div class="field">
+              <label for="contactPhone">Téléphone (facultatif)</label>
+              <input id="contactPhone" name="phone" type="tel" autocomplete="tel" />
+            </div>
+            <div class="field">
+              <label for="contactSubject">Objet *</label>
+              <input id="contactSubject" name="subject" type="text" required />
+            </div>
+            <div class="field full">
+              <label for="contactMessage">Votre message *</label>
+              <textarea id="contactMessage" name="message" rows="7" required></textarea>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary btn-lg">Préparer le courriel</button>
+          <p class="tradein-help">Votre application de messagerie s’ouvrira avec le message prérempli. Vous devrez vérifier les informations puis appuyer sur « Envoyer » ; rien n’est transmis automatiquement depuis ce site.</p>
+          <p class="tradein-copy-status" id="contactStatus" role="status" aria-live="polite"></p>
+        </form>
+        <p class="text-center">Vous pouvez aussi écrire directement à <a href="mailto:reparateklorient@gmail.com">reparateklorient@gmail.com</a> ou appeler le <a href="tel:+33662509694">06 62 50 96 94</a>.</p>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col"><a href="index.html#top" class="brand"><span>Réparatek<span class="brand-dot">.</span></span></a><p>Atelier indépendant de réparation à Lorient.</p></div>
+        <div class="footer-col"><h4>Découvrir</h4><ul><li><a href="index.html#services">Services</a></li><li><a href="a-propos.html">À propos</a></li><li><a href="reprise.html">Reprise</a></li><li><a href="reconditionne.html">Reconditionné</a></li><li><a href="contact.html" aria-current="page">Contact</a></li></ul></div>
+        <div class="footer-col"><h4>Contact</h4><ul><li>12 rue de l’Embellie, 56100 Lorient</li><li>Lun – Sam : 9 h 30 – 19 h 00</li><li><a href="mailto:reparateklorient@gmail.com">reparateklorient@gmail.com</a></li><li><a href="tel:+33662509694">06 62 50 96 94</a></li></ul></div>
+      </div>
+      <div class="footer-bottom"><span>© 2026 Réparatek. Tous droits réservés.</span><span>Votre messagerie vous demandera de confirmer l’envoi.</span></div>
+    </div>
+  </footer>
+  <script defer src="contact.js"></script>
+  <script defer src="site-features.js"></script>
+  <script defer src="pages.js"></script>
+</body>
+</html>

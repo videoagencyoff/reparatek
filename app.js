@@ -45,9 +45,9 @@
   const state = {
     wizardStep: 1,
     deviceCategory: 'phone',
-    brandId: 'apple',
-    modelId: 'iphone-13',
-    selectedRepairs: new Set(['screen-phone']),
+    brandId: null,
+    modelId: null,
+    selectedRepairs: new Set(),
     selectedOptions: new Set(),
     applyBonus: false,
     lastSubmittedQuote: null
@@ -110,6 +110,9 @@
   }
 
   function getDisplayDeviceName() {
+    if (!state.brandId) return 'Choisissez une marque';
+    if (!state.modelId) return 'Choisissez un modèle';
+
     const model = getCurrentModel();
     const customInput = $('#customModelInput');
     if (model && model.custom && customInput && customInput.value.trim()) {
@@ -238,9 +241,7 @@
   function renderBrandAndModelChoices() {
     const brands = getBrands();
     const currentBrand = getCurrentBrand();
-    state.brandId = currentBrand.id;
     const currentModel = getCurrentModel();
-    state.modelId = currentModel.id;
 
     $('#brandChoices').innerHTML = brands
       .map((brand) => {
@@ -570,7 +571,17 @@
   }
 
   function canAdvanceWizardStep() {
+    if (state.wizardStep === 1 && !state.brandId) {
+      showWizardError('Sélectionnez une marque pour continuer.');
+      return false;
+    }
+
     if (state.wizardStep === 2) {
+      if (!state.modelId) {
+        showWizardError('Sélectionnez un modèle pour continuer.');
+        return false;
+      }
+
       const model = getCurrentModel();
       const input = $('#customModelInput');
       const error = $('#customModelError');
@@ -600,10 +611,10 @@
 
   function setDeviceCategory(category) {
     state.deviceCategory = category;
+    state.brandId = null;
+    state.modelId = null;
     $('#modelSearch').value = '';
-    const brands = getBrands();
-    state.brandId = brands[0].id;
-    state.modelId = brands[0].models[0].id;
+    $('#customModelInput').value = '';
     sanitizeSelections();
     renderAllQuoteUI();
     goToWizardStep(1);
@@ -630,9 +641,8 @@
     const category = DATA.brandsByCategory[requestedCategory] ? requestedCategory : 'phone';
 
     state.deviceCategory = category;
-    const firstBrand = getBrands()[0];
-    state.brandId = firstBrand.id;
-    state.modelId = firstBrand.models[0].id;
+    state.brandId = null;
+    state.modelId = null;
     state.selectedRepairs.clear();
 
     sanitizeSelections();
@@ -669,9 +679,11 @@
       const choice = e.target.closest('[data-select-brand]');
       if (!choice) return;
       state.brandId = choice.dataset.selectBrand;
-      state.modelId = getCurrentBrand().models[0].id;
+      state.modelId = null;
       $('#modelSearch').value = '';
+      $('#customModelInput').value = '';
       renderAllQuoteUI();
+      navigateWizardStep(2);
     });
 
     $('#modelSearch').addEventListener('input', () => {
@@ -683,6 +695,7 @@
       if (!choice) return;
       state.modelId = choice.dataset.selectModel;
       renderAllQuoteUI();
+      if (!getCurrentModel().custom) navigateWizardStep(3);
     });
 
     $('#customModelInput').addEventListener('input', () => {

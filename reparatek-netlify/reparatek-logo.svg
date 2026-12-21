@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 300" role="img" aria-labelledby="title description">
+  <title id="title">Réparatek</title>
+  <desc id="description">Logo Réparatek bleu et cyan avec un téléphone, des outils et un engrenage.</desc>
+  <defs>
+    <linearGradient id="screen" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#527eae"/>
+      <stop offset=".48" stop-color="#111c2c"/>
+      <stop offset="1" stop-color="#03070c"/>
+    </linearGradient>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#00c8ff"/>
+      <stop offset=".55" stop-color="#0878ff"/>
+      <stop offset="1" stop-color="#0637bb"/>
+    </linearGradient>
+    <linearGradient id="swoosh" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#0544e8"/>
+      <stop offset=".5" stop-color="#00c8ff"/>
+      <stop offset="1" stop-color="#0878ff"/>
+    </linearGradient>
+  </defs>
+  <g transform="rotate(13 397 138)">
+    <rect x="324" y="12" width="151" height="266" rx="31" fill="#11151b" stroke="#05080b" stroke-width="8"/>
+    <rect x="335" y="23" width="129" height="244" rx="24" fill="url(#screen)" stroke="#dbe8f6" stroke-width="5"/>
+    <path d="M377 25h45q10 0 10 10v10h-65V35q0-10 10-10" fill="#05080b"/>
+    <circle cx="439" cy="39" r="3.5" fill="#6485a9"/>
+    <path d="m371 145 22-22 20 20-22 22-9 32-16-5 9-30-4-17z" fill="#fff"/>
+    <path d="m410 112 37-37 12 12-37 37z" fill="#fff"/>
+    <circle cx="405" cy="152" r="5" fill="#101722"/>
+  </g>
+  <g transform="translate(560 35)">
+    <path d="M49 0h36l7 25 20 8 21-14 25 25-14 21 8 20 25 7v36l-25 7-8 20 14 21-25 25-21-14-20 8-7 25H49l-7-25-20-8-21 14-25-25 14-21-8-20-25-7V91l25-7 8-20-14-21 25-25 21 14 20-8z" transform="translate(30 0)" fill="url(#blue)" stroke="#07111d" stroke-width="8" stroke-linejoin="round"/>
+    <circle cx="97" cy="109" r="47" fill="#fff" stroke="#07111d" stroke-width="10"/>
+    <circle cx="97" cy="109" r="31" fill="#fff" stroke="#0878ff" stroke-width="5"/>
+  </g>
+  <path d="M167 144C248 98 357 70 477 58c58-6 97 1 124 17" fill="none" stroke="#0878ff" stroke-width="16" stroke-linecap="round"/>
+  <path d="M174 151C277 91 408 70 528 78c27 2 52 8 71 17" fill="none" stroke="#00c8ff" stroke-width="8" stroke-linecap="round"/>
+  <path d="M34 245c72-67 130-80 205-78h494c-97 20-190 24-279 23l-225 4c-59 2-105 27-158 62-18 12-41 0-37-11z" fill="url(#swoosh)" stroke="#05080b" stroke-width="5" stroke-linejoin="round"/>
+  <text x="54" y="207" font-family="Arial, Helvetica, sans-serif" font-size="91" font-style="italic" font-weight="900" letter-spacing="-7" stroke="#fff" stroke-width="17" stroke-linejoin="round" paint-order="stroke">Répara<tspan fill="url(#blue)">tek</tspan></text>
+  <text x="54" y="207" font-family="Arial, Helvetica, sans-serif" font-size="91" font-style="italic" font-weight="900" letter-spacing="-7" fill="#05080b">Répara<tspan fill="url(#blue)">tek</tspan></text>
+</svg>
