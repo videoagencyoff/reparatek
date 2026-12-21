@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Appareils reconditionnés — Réparatek Lorient</title>
-  <meta name="description" content="Renseignez-vous sur les téléphones et tablettes reconditionnés chez Réparatek à Lorient. Contactez l’atelier pour connaître les modèles disponibles et leurs caractéristiques." />
+  <meta name="description" content="Demandez un téléphone ou une tablette reconditionné(e) chez Réparatek à Lorient en précisant la marque, le modèle et la capacité souhaités." />
   <meta name="theme-color" content="#08111f" />
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="icon" type="image/svg+xml" href="pwa-icon.svg" />
@@ -54,10 +54,10 @@
       <div class="container">
         <span class="kicker">Seconde vie</span>
         <h1 class="section-title">Appareils reconditionnés chez Réparatek</h1>
-        <p class="section-subtitle">Vous cherchez un téléphone ou une tablette reconditionné(e) ? Les disponibilités évoluent. Contactez l’atelier pour connaître les modèles présents et obtenir les informations à jour sur leur état, leur prix et leurs conditions de vente.</p>
+        <p class="section-subtitle">Vous souhaitez acheter un téléphone ou une tablette reconditionné(e) ? Indiquez l’appareil que vous souhaitez et l’atelier vous confirmera sa disponibilité, son état et son prix.</p>
         <div class="hero-ctas">
-          <a href="tel:+33662509694" class="btn btn-primary btn-lg">Appeler l’atelier</a>
-          <a href="reprise.html" class="btn btn-secondary btn-lg">Faire reprendre un appareil</a>
+          <a href="#demande-achat" class="btn btn-primary btn-lg">Demander l’achat d’un appareil</a>
+          <a href="contact.html" class="btn btn-secondary btn-lg">Poser une question sur un achat</a>
         </div>
       </div>
     </section>
@@ -84,13 +84,49 @@
         </div>
       </div>
     </section>
+    <section class="section section-surface" id="demande-achat">
+      <div class="container">
+        <div class="section-head center">
+          <span class="kicker">Votre projet d’achat</span>
+          <h2 class="section-title">Quel appareil reconditionné souhaitez-vous acheter ?</h2>
+          <p class="section-subtitle">Précisez la marque, le modèle et la capacité souhaités pour que l’atelier puisse vous renseigner sur l’achat de cet appareil.</p>
+        </div>
+        <form class="refurb-request-form contact-form" id="refurbRequestForm" novalidate>
+          <div class="field-grid">
+            <div class="field">
+              <label for="refurbBrand">Marque souhaitée *</label>
+              <input id="refurbBrand" name="brand" type="text" placeholder="Ex. Apple, Samsung" autocomplete="off" required />
+            </div>
+            <div class="field">
+              <label for="refurbModel">Modèle souhaité *</label>
+              <input id="refurbModel" name="model" type="text" placeholder="Ex. iPhone 15, Galaxy S24" autocomplete="off" required />
+            </div>
+            <div class="field">
+              <label for="refurbCapacity">Capacité souhaitée *</label>
+              <input id="refurbCapacity" name="capacity" type="text" placeholder="Ex. 128 Go, 256 Go" autocomplete="off" required />
+            </div>
+            <div class="field">
+              <label for="refurbFirstName">Prénom *</label>
+              <input id="refurbFirstName" name="firstName" type="text" autocomplete="given-name" required />
+            </div>
+            <div class="field">
+              <label for="refurbLastName">Nom *</label>
+              <input id="refurbLastName" name="lastName" type="text" autocomplete="family-name" required />
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary btn-lg">Préparer ma demande d’achat</button>
+          <p class="tradein-help">Votre application de messagerie s’ouvrira avec votre demande d’achat préremplie. Vérifiez les informations puis appuyez sur « Envoyer » ; rien n’est transmis automatiquement depuis ce site.</p>
+          <p class="tradein-copy-status" id="refurbRequestStatus" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
     <section class="section section-surface">
       <div class="container">
         <div class="section-head">
           <div>
             <span class="kicker">Une question ?</span>
-            <h2 class="section-title">Vérifiez les disponibilités à Lorient</h2>
-            <p class="section-subtitle">Appelez-nous pour connaître les appareils actuellement disponibles ou décrivez-nous le modèle que vous recherchez.</p>
+            <h2 class="section-title">Finalisez votre achat à Lorient</h2>
+            <p class="section-subtitle">Après votre demande, l’atelier vous confirmera la disponibilité, l’état et le prix de l’appareil.</p>
           </div>
           <a class="btn btn-primary" href="tel:+33662509694">06 62 50 96 94</a>
         </div>
@@ -109,6 +145,7 @@
       <div class="footer-bottom"><span>© 2026 Réparatek. Tous droits réservés.</span><span>Disponibilités à confirmer auprès de l’atelier.</span></div>
     </div>
   </footer>
+  <script defer src="reconditionne.js"></script>
   <script defer src="site-features.js"></script>
   <script defer src="pages.js"></script>
 </body>

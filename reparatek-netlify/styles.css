@@ -2687,6 +2687,13 @@ html[data-theme='dark'] .diagnostic-result p {
   margin: 0 auto;
 }
 
+.refurb-request-form {
+  display: grid;
+  gap: 20px;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
 .tradein-group {
   min-width: 0;
   margin: 0;
