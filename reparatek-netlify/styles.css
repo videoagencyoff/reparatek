@@ -2859,6 +2859,7 @@ html[data-theme='dark'] .page-hero {
 
 .home-search-form > .btn {
   justify-self: start;
+  margin-top: 12px;
 }
 
 @media (max-width: 1024px) {
