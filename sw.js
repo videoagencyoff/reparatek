@@ -1,6 +1,6 @@
 'use strict';
 
-const CACHE_NAME = 'reparatek-shell-v9';
+const CACHE_NAME = 'reparatek-shell-v11';
 const APP_SHELL = [
   './index.html',
   './a-propos.html',
@@ -11,6 +11,7 @@ const APP_SHELL = [
   './devis.html',
   './styles.css',
   './data.js',
+  './home-search.js',
   './app.js',
   './pdf.js',
   './site-features.js',
@@ -19,7 +20,11 @@ const APP_SHELL = [
   './reconditionne.js',
   './contact.js',
   './manifest.webmanifest',
-  './pwa-icon.svg'
+  './pwa-icon.svg',
+  './assets/hero-repair.webp',
+  './assets/phone-repair.webp',
+  './assets/tablet-repair.webp',
+  './assets/phone-reset.webp'
 ];
 
 self.addEventListener('install', (event) => {

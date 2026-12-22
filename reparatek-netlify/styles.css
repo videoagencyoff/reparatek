@@ -212,7 +212,9 @@ button {
   top: 0;
   z-index: 100;
   height: var(--header-h);
-  background: #f6f8fb;
+  background: rgba(246, 248, 251, 0.88);
+  backdrop-filter: blur(16px) saturate(140%);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
   border-bottom: 1px solid var(--border);
   box-shadow: 0 1px 0 rgba(15, 23, 42, 0.03);
 }
@@ -286,11 +288,14 @@ button {
   font-size: 14px;
   font-weight: 500;
   color: var(--ink-secondary);
-  transition: color var(--transition);
+  transition: color var(--transition), background var(--transition);
+  padding: 9px 10px;
+  border-radius: 10px;
 }
 
 .nav-links a:hover {
   color: var(--primary);
+  background: var(--primary-soft);
 }
 
 .header-actions {
@@ -351,8 +356,12 @@ button {
    Hero
    ========================================================================== */
 .hero {
-  padding: 48px 0 72px;
-  background: linear-gradient(180deg, #f0f5ff 0%, var(--bg) 62%);
+  position: relative;
+  padding: 56px 0 84px;
+  background:
+    radial-gradient(circle at 78% 18%, rgba(8, 120, 255, 0.10), transparent 24rem),
+    linear-gradient(180deg, #f0f5ff 0%, var(--bg) 72%);
+  overflow: hidden;
 }
 
 .hero-grid {
@@ -402,7 +411,11 @@ button {
 }
 
 .hero h1 .accent {
-  color: var(--accent);
+  color: var(--primary);
+  background: linear-gradient(135deg, var(--primary), #5c5cff);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
 
 .hero-lead {
@@ -526,7 +539,7 @@ button {
    Sections & Headings
    ========================================================================== */
 .section {
-  padding: 84px 0;
+  padding: 96px 0;
   contain: layout style;
 }
 
@@ -587,24 +600,25 @@ button {
 .pillars-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 22px;
+  gap: 20px;
 }
 
 .pillar-card {
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
+  border-radius: 18px;
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  transition: border-color var(--transition), box-shadow var(--transition);
+  transition: border-color var(--transition), box-shadow var(--transition), transform var(--transition);
   box-shadow: var(--shadow-sm);
   contain: layout style paint;
 }
 
 .pillar-card:hover {
-  box-shadow: var(--shadow-md);
+  box-shadow: 0 18px 38px -16px rgba(15, 23, 42, 0.22);
   border-color: var(--primary-border);
+  transform: translateY(-5px);
 }
 
 .pillar-media {
@@ -2833,33 +2847,87 @@ html[data-theme='dark'] .page-hero {
   border-radius: var(--radius-xl);
   background: var(--surface);
   box-shadow: var(--shadow-md);
+  position: relative;
+  overflow: hidden;
+}
+
+.home-search-card::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 3px;
+  background: linear-gradient(90deg, var(--primary), var(--accent));
 }
 
 .home-search-intro {
-  margin-bottom: 22px;
+  margin-bottom: 20px;
 }
 
 .home-search-intro .section-title {
-  margin: 8px 0;
+  margin: 6px 0 4px;
+  font-size: clamp(1.55rem, 2.5vw, 2.15rem);
 }
 
 .home-search-intro .section-subtitle {
   margin: 0;
+  color: var(--ink-muted);
 }
 
 .home-search-form {
   display: grid;
-  gap: 18px;
+  gap: 16px;
 }
 
 .home-search-grid {
   grid-template-columns: repeat(4, minmax(0, 1fr));
   align-items: end;
+  gap: 12px;
+}
+
+.home-search-grid .field {
+  min-width: 0;
+}
+
+.home-search-grid .field label {
+  display: block;
+  margin-bottom: 7px;
+  font-size: 12.5px;
+  letter-spacing: 0.01em;
+}
+
+.home-search-grid .field select {
+  height: 50px;
+  padding-right: 42px;
+  border-radius: 12px;
+  border-width: 1px;
+  appearance: none;
+  background-image:
+    linear-gradient(45deg, transparent 50%, var(--ink-muted) 50%),
+    linear-gradient(135deg, var(--ink-muted) 50%, transparent 50%);
+  background-position:
+    calc(100% - 18px) calc(50% - 3px),
+    calc(100% - 13px) calc(50% - 3px);
+  background-size: 5px 5px, 5px 5px;
+  background-repeat: no-repeat;
+  cursor: pointer;
+}
+
+.home-search-grid .field select:hover:not(:disabled) {
+  border-color: var(--border-strong);
+  background-color: var(--surface);
+}
+
+.home-search-grid .field select:disabled {
+  cursor: not-allowed;
+  opacity: 0.58;
 }
 
 .home-search-form > .btn {
   justify-self: start;
-  margin-top: 12px;
+  min-width: 260px;
+  min-height: 50px;
+  margin-top: 2px;
+  box-shadow: 0 10px 24px -10px rgba(8, 120, 255, 0.72);
 }
 
 @media (max-width: 1024px) {
