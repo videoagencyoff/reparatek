@@ -452,7 +452,10 @@
 
   // Rendu : FAQ
   function renderFaq() {
-    $('#faqList').innerHTML = DATA.faqs
+    const faqList = $('#faqList');
+    if (!faqList || !DATA || !Array.isArray(DATA.faqs)) return;
+
+    faqList.innerHTML = DATA.faqs
       .map(
         (item, idx) => `
         <details class="faq-item" ${idx === 0 ? 'open' : ''}>
