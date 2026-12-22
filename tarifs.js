@@ -21,5 +21,11 @@ document.addEventListener('DOMContentLoaded', () => {
       const isOpen = mobileNav.classList.toggle('is-open');
       mobileBtn.setAttribute('aria-expanded', String(isOpen));
     });
+    document.addEventListener('click', (event) => {
+      if (!mobileBtn.contains(event.target) && !mobileNav.contains(event.target)) {
+        mobileNav.classList.remove('is-open');
+        mobileBtn.setAttribute('aria-expanded', 'false');
+      }
+    });
   }
 });

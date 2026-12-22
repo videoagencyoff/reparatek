@@ -623,10 +623,17 @@
   function bindHomeEvents() {
     const mobileBtn = $('#mobileMenuBtn');
     const mobileNav = $('#mobileNav');
+    const closeMenuOnOutsideClick = (event) => {
+      if (!mobileBtn.contains(event.target) && !mobileNav.contains(event.target)) {
+        mobileNav.classList.remove('is-open');
+        mobileBtn.setAttribute('aria-expanded', 'false');
+      }
+    };
     mobileBtn.addEventListener('click', () => {
       const isOpen = mobileNav.classList.toggle('is-open');
       mobileBtn.setAttribute('aria-expanded', String(isOpen));
     });
+    document.addEventListener('click', closeMenuOnOutsideClick);
     $$('a', mobileNav).forEach((link) => {
       link.addEventListener('click', () => {
         mobileNav.classList.remove('is-open');
@@ -985,10 +992,17 @@
     // Menu mobile
     const mobileBtn = $('#mobileMenuBtn');
     const mobileNav = $('#mobileNav');
+    const closeMenuOnOutsideClick = (event) => {
+      if (!mobileBtn.contains(event.target) && !mobileNav.contains(event.target)) {
+        mobileNav.classList.remove('is-open');
+        mobileBtn.setAttribute('aria-expanded', 'false');
+      }
+    };
     mobileBtn.addEventListener('click', () => {
       const isOpen = mobileNav.classList.toggle('is-open');
       mobileBtn.setAttribute('aria-expanded', String(isOpen));
     });
+    document.addEventListener('click', closeMenuOnOutsideClick);
     $$('a', mobileNav).forEach((a) => {
       a.addEventListener('click', () => {
         mobileNav.classList.remove('is-open');
