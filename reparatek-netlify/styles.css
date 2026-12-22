@@ -640,11 +640,12 @@ button {
   top: 12px;
   padding: 5px 11px;
   border-radius: var(--radius-pill);
-  background: #ffffff;
-  color: var(--ink);
+  background: #08111f;
+  color: #ffffff;
   font-size: 12px;
   font-weight: 700;
-  box-shadow: var(--shadow-sm);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.18);
 }
 
 .pillar-body {
@@ -2926,7 +2927,8 @@ html[data-theme='dark'] .page-hero {
   justify-self: start;
   min-width: 260px;
   min-height: 50px;
-  margin-top: 2px;
+  margin-top: 10px;
+  padding: 15px 34px;
   box-shadow: 0 10px 24px -10px rgba(8, 120, 255, 0.72);
 }
 
