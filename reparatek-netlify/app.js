@@ -989,22 +989,61 @@
     // Menu mobile
     const mobileBtn = $('#mobileMenuBtn');
     const mobileNav = $('#mobileNav');
+    let mobileBackdrop = $('.mobile-nav-backdrop');
+    if (!mobileBackdrop) {
+      mobileBackdrop = document.createElement('div');
+      mobileBackdrop.className = 'mobile-nav-backdrop';
+      mobileBackdrop.setAttribute('aria-hidden', 'true');
+      document.body.appendChild(mobileBackdrop);
+    }
     const closeMenuOnOutsideClick = (event) => {
       if (!mobileBtn.contains(event.target) && !mobileNav.contains(event.target)) {
         mobileNav.classList.remove('is-open');
+        mobileBackdrop.classList.remove('is-open');
+        mobileBtn.classList.remove('is-open');
+        document.body.classList.remove('mobile-menu-open');
         mobileBtn.setAttribute('aria-expanded', 'false');
+        mobileBtn.setAttribute('aria-label', 'Ouvrir le menu');
       }
     };
     mobileBtn.addEventListener('click', () => {
       const isOpen = mobileNav.classList.toggle('is-open');
+      mobileBackdrop.classList.toggle('is-open', isOpen);
+      mobileBtn.classList.toggle('is-open', isOpen);
+      document.body.classList.toggle('mobile-menu-open', isOpen);
       mobileBtn.setAttribute('aria-expanded', String(isOpen));
+      mobileBtn.setAttribute('aria-label', isOpen ? 'Fermer le menu' : 'Ouvrir le menu');
     });
     document.addEventListener('click', closeMenuOnOutsideClick);
     $$('a', mobileNav).forEach((a) => {
       a.addEventListener('click', () => {
         mobileNav.classList.remove('is-open');
+        mobileBackdrop.classList.remove('is-open');
+        mobileBtn.classList.remove('is-open');
+        document.body.classList.remove('mobile-menu-open');
         mobileBtn.setAttribute('aria-expanded', 'false');
+        mobileBtn.setAttribute('aria-label', 'Ouvrir le menu');
       });
+    });
+    mobileBackdrop.addEventListener('click', closeMenuOnOutsideClick);
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') {
+        mobileNav.classList.remove('is-open');
+        mobileBackdrop.classList.remove('is-open');
+        mobileBtn.classList.remove('is-open');
+        document.body.classList.remove('mobile-menu-open');
+        mobileBtn.setAttribute('aria-expanded', 'false');
+        mobileBtn.setAttribute('aria-label', 'Ouvrir le menu');
+      }
+    });
+    window.addEventListener('resize', () => {
+      if (window.innerWidth > 1190) {
+        mobileNav.classList.remove('is-open');
+        mobileBackdrop.classList.remove('is-open');
+        mobileBtn.classList.remove('is-open');
+        document.body.classList.remove('mobile-menu-open');
+        mobileBtn.setAttribute('aria-expanded', 'false');
+      }
     });
   }
 
