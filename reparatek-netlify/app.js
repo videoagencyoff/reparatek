@@ -548,6 +548,19 @@
     error.hidden = false;
   }
 
+  function areClientDetailsValid() {
+    const name = $('#clientName').value.trim();
+    const phone = $('#clientPhone').value.trim();
+    const email = $('#clientEmail').value.trim();
+    return name.length >= 2
+      && phone.replace(/\D/g, '').length >= 8
+      && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+  }
+
+  function updateDraftPdfButton() {
+    $('#downloadDraftPdfBtn').hidden = state.wizardStep !== 5 || !areClientDetailsValid();
+  }
+
   function goToWizardStep(step) {
     state.wizardStep = Math.max(1, Math.min(5, step));
     $$('.wizard-step').forEach((panel) => {
@@ -569,6 +582,7 @@
     $('#wizardPreviousBtn').hidden = state.wizardStep === 1;
     $('#wizardNextBtn').hidden = state.wizardStep === 5;
     $('#submitQuoteBtn').hidden = state.wizardStep !== 5;
+    updateDraftPdfButton();
     $('#wizardStepLabel').textContent = `Étape ${state.wizardStep} sur 5`;
     $('#wizardError').hidden = true;
   }
@@ -747,7 +761,9 @@
     ].forEach(([inputSel, errSel]) => {
       $(inputSel).addEventListener('input', () => {
         $(inputSel).classList.remove('is-invalid');
+        $(inputSel).removeAttribute('aria-invalid');
         $(errSel).textContent = '';
+        updateDraftPdfButton();
       });
     });
 
@@ -784,8 +800,6 @@
     // Soumission du formulaire de devis
     $('#quoteForm').addEventListener('submit', (e) => {
       e.preventDefault();
-      const summaryError = $('#summaryError');
-      summaryError.hidden = true;
 
       const quote = calculateQuote();
       if (quote.repairs.length === 0) {
@@ -808,17 +822,20 @@
         const errEl = $(errId);
         if (msg) {
           input.classList.add('is-invalid');
+          input.setAttribute('aria-invalid', 'true');
           errEl.textContent = msg;
           hasError = true;
         } else {
           input.classList.remove('is-invalid');
+          input.removeAttribute('aria-invalid');
           errEl.textContent = '';
         }
       };
 
-      setErr(nameInput, '#errName', nameVal.length < 2 ? 'Indiquez votre nom complet.' : '');
-      setErr(phoneInput, '#errPhone', phoneVal.replace(/\D/g, '').length < 8 ? 'Numéro de téléphone invalide.' : '');
-      setErr(emailInput, '#errEmail', !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailVal) ? 'Adresse email invalide.' : '');
+      setErr(nameInput, '#errName', !nameVal ? 'Ce champ est obligatoire.' : nameVal.length < 2 ? 'Indiquez votre nom complet.' : '');
+      setErr(phoneInput, '#errPhone', !phoneVal ? 'Ce champ est obligatoire.' : phoneVal.replace(/\D/g, '').length < 8 ? 'Numéro de téléphone invalide.' : '');
+      setErr(emailInput, '#errEmail', !emailVal ? 'Ce champ est obligatoire.' : !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailVal) ? 'Adresse email invalide.' : '');
+      updateDraftPdfButton();
 
       if (hasError) {
         showWizardError('Merci de vérifier les coordonnées demandées.');
@@ -917,12 +934,11 @@
     }
 
     $('#downloadDraftPdfBtn').addEventListener('click', () => {
-      const summaryError = $('#summaryError');
-      summaryError.hidden = true;
       const q = calculateQuote();
       if (q.repairs.length === 0) {
-        goToWizardStep(3);
-        showWizardError('Sélectionnez au moins une intervention pour générer le PDF.');
+        const targetStep = !state.brandId ? 1 : !state.modelId ? 2 : 3;
+        goToWizardStep(targetStep);
+        showWizardError('Choisissez votre appareil et au moins une intervention pour télécharger l’estimation.');
         $('#devis').scrollIntoView({ behavior: 'smooth', block: 'start' });
         return;
       }

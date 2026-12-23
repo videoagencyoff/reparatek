@@ -215,17 +215,17 @@
               <div class="field-grid">
                 <div class="field">
                   <label for="clientName">Nom complet *</label>
-                  <input type="text" id="clientName" name="clientName" placeholder="Camille Laurent" required />
+                  <input type="text" id="clientName" name="clientName" placeholder="Camille Laurent" required aria-describedby="errName" />
                   <span class="field-error" id="errName"></span>
                 </div>
                 <div class="field">
                   <label for="clientPhone">Téléphone *</label>
-                  <input type="tel" id="clientPhone" name="clientPhone" placeholder="06 12 34 56 78" required />
+                  <input type="tel" id="clientPhone" name="clientPhone" placeholder="06 12 34 56 78" required aria-describedby="errPhone" />
                   <span class="field-error" id="errPhone"></span>
                 </div>
                 <div class="field">
                   <label for="clientEmail">Email *</label>
-                  <input type="email" id="clientEmail" name="clientEmail" placeholder="camille@exemple.fr" required />
+                  <input type="email" id="clientEmail" name="clientEmail" placeholder="camille@exemple.fr" required aria-describedby="errEmail" />
                   <span class="field-error" id="errEmail"></span>
                 </div>
                 <div class="field">
@@ -258,6 +258,14 @@
             <div class="wizard-controls">
               <button type="button" class="btn btn-soft" id="wizardPreviousBtn" hidden>← Précédent</button>
               <span class="wizard-step-label" id="wizardStepLabel" aria-live="polite">Étape 1 sur 5</span>
+              <button type="button" class="btn btn-soft btn-sm" id="downloadDraftPdfBtn" hidden>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                  <polyline points="7 10 12 15 17 10"></polyline>
+                  <line x1="12" y1="15" x2="12" y2="3"></line>
+                </svg>
+                Télécharger mon devis (PDF)
+              </button>
               <button type="button" class="btn btn-primary" id="wizardNextBtn">Suivant →</button>
               <button type="submit" class="btn btn-primary" id="submitQuoteBtn" hidden>Envoyer ma demande de devis</button>
             </div>
@@ -312,15 +320,6 @@
                 </div>
               </div>
 
-              <button type="button" class="btn btn-summary-pdf btn-block" id="downloadDraftPdfBtn">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                  <polyline points="7 10 12 15 17 10"></polyline>
-                  <line x1="12" y1="15" x2="12" y2="3"></line>
-                </svg>
-                Télécharger mon devis (PDF)
-              </button>
-              <div class="summary-error" id="summaryError" hidden></div>
               <p class="summary-disclaimer">
                 Devis gratuit et sans engagement. Vos données personnelles sont traitées uniquement pour votre suivi d’intervention.
               </p>
