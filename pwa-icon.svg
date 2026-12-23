@@ -1,12 +1,23 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
   <defs>
-    <linearGradient id="brand" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#00c8f2"/>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#00cfff"/>
       <stop offset=".55" stop-color="#0878ff"/>
       <stop offset="1" stop-color="#0637bb"/>
     </linearGradient>
   </defs>
-  <rect width="512" height="512" rx="112" fill="url(#brand)"/>
-  <rect x="176" y="64" width="160" height="384" rx="34" fill="none" stroke="#fff" stroke-width="24"/>
-  <path d="m210 246 34 34 68-72" fill="none" stroke="#fff" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/>
+  <g transform="rotate(13 228 268)">
+    <rect x="116" y="42" width="224" height="396" rx="44" fill="#09101a" stroke="#0878ff" stroke-width="12"/>
+    <rect x="132" y="58" width="192" height="364" rx="34" fill="#17263a" stroke="#dff4ff" stroke-width="8"/>
+    <path d="M178 60h100l-8 16H186z" fill="#05080b"/>
+    <circle cx="292" cy="85" r="5" fill="#6485a9"/>
+    <path d="M194 234l34-34 28 28-34 34-12 47-24-7 12-45z" fill="#fff"/>
+    <path d="m262 166 52-52 18 18-52 52z" fill="#fff"/>
+    <circle cx="256" cy="244" r="7" fill="#101722"/>
+  </g>
+  <path d="M38 408c58-66 126-84 222-92 72-6 127-28 181-78-44 67-113 105-196 119-96 17-157 48-207 51z" fill="url(#blue)" stroke="#07111d" stroke-width="9" stroke-linejoin="round"/>
+  <path d="M74 301C169 210 309 176 424 204" fill="none" stroke="url(#blue)" stroke-width="34" stroke-linecap="round"/>
+  <path d="M74 301C169 210 309 176 424 204" fill="none" stroke="#00cfff" stroke-width="10" stroke-linecap="round"/>
+  <path d="M342 224h26l5 20 18 7 17-12 18 18-12 17 7 18 20 5v26l-20 5-7 18 12 17-18 18-17-12-18 7-5 20h-26l-5-20-18-7-17 12-18-18 12-17-7-18-20-5v-26l20-5 7-18-12-17 18-18 17 12 18-7z" fill="url(#blue)" stroke="#07111d" stroke-width="10" stroke-linejoin="round"/>
+  <circle cx="355" cy="339" r="54" fill="#fff" stroke="#0878ff" stroke-width="12"/>
 </svg>
