@@ -1,6 +1,6 @@
 'use strict';
 
-const CACHE_NAME = 'reparatek-shell-v14';
+const CACHE_NAME = 'reparatek-shell-v15';
 const APP_SHELL = [
   './index.html',
   './a-propos.html',

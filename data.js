@@ -551,8 +551,8 @@ window.REPARATEK_DATA = {
       shortDesc: 'Vitre fissurée, tactile inactif, lignes vertes ou écran noir.',
       catalogCategory: 'phone',
       applicableTo: ['phone'],
-      basePrice: 109,
-      minCatalogPrice: 69,
+      basePrice: 109.90,
+      minCatalogPrice: 69.90,
       fixedPrice: false,
       scaleFactor: 1.0,
       durationMin: 45,
@@ -569,8 +569,8 @@ window.REPARATEK_DATA = {
       shortDesc: 'Autonomie réduite, coupures soudaines ou batterie gonflée.',
       catalogCategory: 'phone',
       applicableTo: ['phone'],
-      basePrice: 59,
-      minCatalogPrice: 49,
+      basePrice: 59.90,
+      minCatalogPrice: 49.90,
       fixedPrice: false,
       scaleFactor: 0.35,
       durationMin: 30,
@@ -587,8 +587,8 @@ window.REPARATEK_DATA = {
       shortDesc: 'Charge intermittente, câble qui ne tient plus ou port USB-C / Lightning HS.',
       catalogCategory: 'phone',
       applicableTo: ['phone'],
-      basePrice: 65,
-      minCatalogPrice: 55,
+      basePrice: 65.90,
+      minCatalogPrice: 55.90,
       fixedPrice: false,
       scaleFactor: 0.3,
       durationMin: 45,
@@ -605,8 +605,8 @@ window.REPARATEK_DATA = {
       shortDesc: 'Dos en verre brisé ou coque arrière déformée.',
       catalogCategory: 'phone',
       applicableTo: ['phone'],
-      basePrice: 89,
-      minCatalogPrice: 65,
+      basePrice: 89.90,
+      minCatalogPrice: 65.90,
       fixedPrice: false,
       scaleFactor: 0.6,
       durationMin: 75,
@@ -623,8 +623,8 @@ window.REPARATEK_DATA = {
       shortDesc: 'Photos floues, lentille fissurée ou capteur qui tremble.',
       catalogCategory: 'phone',
       applicableTo: ['phone'],
-      basePrice: 79,
-      minCatalogPrice: 59,
+      basePrice: 79.90,
+      minCatalogPrice: 59.90,
       fixedPrice: false,
       scaleFactor: 0.55,
       durationMin: 45,
@@ -641,8 +641,8 @@ window.REPARATEK_DATA = {
       shortDesc: 'Son faible, grésillements, micro coupé ou bouton latéral bloqué.',
       catalogCategory: 'phone',
       applicableTo: ['phone'],
-      basePrice: 55,
-      minCatalogPrice: 49,
+      basePrice: 55.90,
+      minCatalogPrice: 49.90,
       fixedPrice: false,
       scaleFactor: 0.2,
       durationMin: 40,
@@ -659,8 +659,8 @@ window.REPARATEK_DATA = {
       shortDesc: 'Appareil tombé dans l’eau, la pluie ou exposé à l’humidité.',
       catalogCategory: 'phone',
       applicableTo: ['phone', 'tablet'],
-      basePrice: 69,
-      minCatalogPrice: 69,
+      basePrice: 69.90,
+      minCatalogPrice: 69.90,
       fixedPrice: true,
       scaleFactor: 0,
       durationMin: 120,
@@ -679,8 +679,8 @@ window.REPARATEK_DATA = {
       shortDesc: 'Vitre cassée, défaut tactile ou dalle LCD/OLED endommagée sur iPad / Tab.',
       catalogCategory: 'tablet',
       applicableTo: ['tablet'],
-      basePrice: 139,
-      minCatalogPrice: 99,
+      basePrice: 139.90,
+      minCatalogPrice: 99.90,
       fixedPrice: false,
       scaleFactor: 1.0,
       durationMin: 90,
@@ -697,8 +697,8 @@ window.REPARATEK_DATA = {
       shortDesc: 'Décharge rapide, tablette qui ne s’allume que branchée.',
       catalogCategory: 'tablet',
       applicableTo: ['tablet'],
-      basePrice: 89,
-      minCatalogPrice: 75,
+      basePrice: 89.90,
+      minCatalogPrice: 75.90,
       fixedPrice: false,
       scaleFactor: 0.35,
       durationMin: 75,
@@ -715,8 +715,8 @@ window.REPARATEK_DATA = {
       shortDesc: 'Connecteur USB-C ou Lightning tordu, oxydé ou inopérant.',
       catalogCategory: 'tablet',
       applicableTo: ['tablet'],
-      basePrice: 85,
-      minCatalogPrice: 75,
+      basePrice: 85.90,
+      minCatalogPrice: 75.90,
       fixedPrice: false,
       scaleFactor: 0.25,
       durationMin: 75,
@@ -735,8 +735,8 @@ window.REPARATEK_DATA = {
       shortDesc: 'Remise à zéro propre avant revente, oubli de code ou blocage système.',
       catalogCategory: 'software',
       applicableTo: ['phone', 'tablet', 'software'],
-      basePrice: 39,
-      minCatalogPrice: 39,
+      basePrice: 39.90,
+      minCatalogPrice: 39.90,
       fixedPrice: true,
       scaleFactor: 0,
       durationMin: 30,
@@ -752,8 +752,8 @@ window.REPARATEK_DATA = {
       shortDesc: 'Migration sécurisée de photos, contacts, WhatsApp et applis vers un nouvel appareil.',
       catalogCategory: 'software',
       applicableTo: ['phone', 'tablet', 'software'],
-      basePrice: 45,
-      minCatalogPrice: 45,
+      basePrice: 45.90,
+      minCatalogPrice: 45.90,
       fixedPrice: true,
       scaleFactor: 0,
       durationMin: 45,
@@ -769,8 +769,8 @@ window.REPARATEK_DATA = {
       shortDesc: 'Appareil très lent, publicités intrusives, plantages ou mise à jour bloquée.',
       catalogCategory: 'software',
       applicableTo: ['phone', 'tablet', 'software'],
-      basePrice: 49,
-      minCatalogPrice: 49,
+      basePrice: 49.90,
+      minCatalogPrice: 49.90,
       fixedPrice: true,
       scaleFactor: 0,
       durationMin: 45,
@@ -804,21 +804,21 @@ window.REPARATEK_DATA = {
       id: 'express',
       label: 'Intervention Express (prioritaire < 1 h)',
       desc: 'Votre appareil passe immédiatement en tête d’établi.',
-      price: 19,
+      price: 19.90,
       durationDelta: -15
     },
     {
       id: 'tempered-glass',
       label: 'Protection écran verre trempé HD posée',
       desc: 'Pose sans bulle incluse pour protéger durablement votre écran.',
-      price: 15,
+      price: 15.90,
       applicableTo: ['phone', 'tablet']
     },
     {
       id: 'backup-safe',
       label: 'Sauvegarde préventive de vos données',
       desc: 'Archive temporaire sécurisée avant notre intervention matérielle.',
-      price: 25,
+      price: 25.90,
       hideIfSelected: ['data-transfer']
     }
   ],
@@ -870,7 +870,7 @@ window.REPARATEK_DATA = {
     }
   ],
 
-  // Calcul unitaire arrondi au multiple de 5€ pour une grille claire
+  // Calcul unitaire arrondi aux 5€ puis affiché avec des centimes variés
   computeRepairPrice(repair, model) {
     if (!repair || repair.basePrice === 0) return 0;
     if (repair.fixedPrice || !model) return repair.basePrice;
@@ -880,11 +880,11 @@ window.REPARATEK_DATA = {
     const effectiveMult = 1 + (mult - 1) * factor;
     const raw = repair.basePrice * effectiveMult;
     const rounded = Math.round(raw / 5) * 5;
-    return Math.max(repair.minCatalogPrice || 39, rounded);
+    return Math.max(repair.minCatalogPrice || 39.90, rounded + 0.90);
   },
 
   formatPrice(amount) {
     if (amount === 0) return '0 €';
-    return `${Math.round(amount).toLocaleString('fr-FR')} €`;
+    return `${amount.toLocaleString('fr-FR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} €`;
   }
 };
